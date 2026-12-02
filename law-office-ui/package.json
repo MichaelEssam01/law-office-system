@@ -64,7 +64,8 @@
     "@angular/platform-browser": "$@angular/platform-browser",
     "@angular/router": "$@angular/router",
     "glob": "^14.0.2",
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "tar": "^8.0.5"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
