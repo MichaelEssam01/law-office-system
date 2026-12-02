@@ -59,6 +59,7 @@ public class DashboardStatsDto
     // Firm-Wide Upcoming Sessions & Urgent Cases (Next 7 days)
     public List<DashboardSessionDto> UpcomingSessions { get; set; } = new();
     public List<DashboardActionCaseDto> UrgentActionCases { get; set; } = new();
+    public List<OfficeAppointmentDto> OfficeAppointments { get; set; } = new();
 
     // Personal Workspace (for all users, especially Lawyers/Partners)
     public PersonalWorkspaceDto MyWork { get; set; } = new();
@@ -134,4 +135,34 @@ public class PersonalWorkspaceDto
     public int MyActiveRegistrationsCount { get; set; }
     public List<DashboardSessionDto> MyUpcomingSessions { get; set; } = new();
     public List<DashboardActionCaseDto> MyActionCases { get; set; } = new();
+    public List<OfficeAppointmentDto> MyOfficeAppointments { get; set; } = new();
+}
+
+public class OfficeAppointmentDto
+{
+    public Guid Id { get; set; }
+    public DateTime ScheduledAt { get; set; }
+    public string PersonName { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public string Subject { get; set; } = string.Empty;
+    public Guid? AssistantLawyerId { get; set; }
+    public string? AssistantLawyerName { get; set; }
+}
+
+public class CreateOfficeAppointmentDto
+{
+    public DateTime ScheduledAt { get; set; }
+    public string PersonName { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public string Subject { get; set; } = string.Empty;
+    public Guid? AssistantLawyerId { get; set; }
+}
+
+public class UpdateOfficeAppointmentDto
+{
+    public DateTime ScheduledAt { get; set; }
+    public string PersonName { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public string Subject { get; set; } = string.Empty;
+    public Guid? AssistantLawyerId { get; set; }
 }

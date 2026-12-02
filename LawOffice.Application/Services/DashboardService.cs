@@ -256,6 +256,32 @@ public class DashboardService : IDashboardService
             })
             .ToListAsync();
 
+        // 6b. Upcoming Office Appointments (from today onwards)
+        var appointmentQuery = _unitOfWork.Repository<OfficeAppointment>().Query().AsNoTracking();
+        try
+        {
+            stats.OfficeAppointments = await appointmentQuery
+                .Where(a => a.ScheduledAt >= startOfToday)
+                .OrderBy(a => a.ScheduledAt)
+                .Take(20)
+                .Include(a => a.AssistantLawyer)
+                .Select(a => new OfficeAppointmentDto
+                {
+                    Id = a.Id,
+                    ScheduledAt = a.ScheduledAt,
+                    PersonName = a.PersonName,
+                    Location = a.Location,
+                    Subject = a.Subject,
+                    AssistantLawyerId = a.AssistantLawyerId,
+                    AssistantLawyerName = a.AssistantLawyer != null ? a.AssistantLawyer.FullName : null
+                })
+                .ToListAsync();
+        }
+        catch
+        {
+            stats.OfficeAppointments = new();
+        }
+
         // 7. Personal Workspace (for all users who have personal assigned tasks)
         if (userId != Guid.Empty)
         {
@@ -319,6 +345,30 @@ public class DashboardService : IDashboardService
                     SuspensionReason = c.SuspensionReason
                 })
                 .ToListAsync();
+
+            try
+            {
+                my.MyOfficeAppointments = await appointmentQuery
+                    .Where(a => a.AssistantLawyerId == userId && a.ScheduledAt >= startOfToday)
+                    .OrderBy(a => a.ScheduledAt)
+                    .Take(20)
+                    .Include(a => a.AssistantLawyer)
+                    .Select(a => new OfficeAppointmentDto
+                    {
+                        Id = a.Id,
+                        ScheduledAt = a.ScheduledAt,
+                        PersonName = a.PersonName,
+                        Location = a.Location,
+                        Subject = a.Subject,
+                        AssistantLawyerId = a.AssistantLawyerId,
+                        AssistantLawyerName = a.AssistantLawyer != null ? a.AssistantLawyer.FullName : null
+                    })
+                    .ToListAsync();
+            }
+            catch
+            {
+                my.MyOfficeAppointments = new();
+            }
 
             stats.MyWork = my;
         }

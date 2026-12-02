@@ -154,6 +154,7 @@ builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IPaymentSer
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IFinanceService, LawOffice.Application.Services.FinanceService>();
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IDocumentService, LawOffice.Application.Services.DocumentService>();
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IDashboardService, LawOffice.Application.Services.DashboardService>();
+builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IOfficeAppointmentService, LawOffice.Application.Services.OfficeAppointmentService>();
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.ISettingsService, LawOffice.Application.Services.SettingsService>();
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IUserService, LawOffice.Application.Services.UserService>();
 builder.Services.AddScoped<LawOffice.Application.Interfaces.Services.IEmailService, LawOffice.Infrastructure.Services.EmailService>();

@@ -11,11 +11,16 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { TooltipModule } from 'primeng/tooltip';
 import { SelectModule } from 'primeng/select';
 import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
+import { ToastModule } from 'primeng/toast';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { DashboardService, DashboardStatsDto, LawyerWorkloadDto, DashboardSessionDto, DashboardActionCaseDto } from '../../../core/services/dashboard.service';
+import { DashboardService, DashboardStatsDto, LawyerWorkloadDto, DashboardSessionDto, DashboardActionCaseDto, OfficeAppointmentDto, SaveOfficeAppointmentDto } from '../../../core/services/dashboard.service';
 import { SessionService, SessionDetailDto, SessionListDto, SessionStatus } from '../../../core/services/session.service';
 import { CaseService, CaseDetailDto } from '../../../core/services/case.service';
+import { UserManagementService, UserListDto } from '../../../core/services/user-management.service';
 import { AppStateService } from '../../../core/services/app-state.service';
 import { AutoSelectFilterDirective } from '../../../core/directives/auto-select-filter.directive';
 
@@ -34,16 +39,23 @@ import { AutoSelectFilterDirective } from '../../../core/directives/auto-select-
     TooltipModule,
     SelectModule,
     DialogModule,
+    InputTextModule,
+    ToastModule,
+    ConfirmDialogModule,
     AutoSelectFilterDirective,
     FormsModule,
     TranslateModule
   ],
+  providers: [MessageService, ConfirmationService],
   templateUrl: './dashboard-page.html'
 })
 export class DashboardPage implements OnInit, OnDestroy {
   private dashboardService = inject(DashboardService);
   private sessionService = inject(SessionService);
   private caseService = inject(CaseService);
+  private userManagementService = inject(UserManagementService);
+  private messageService = inject(MessageService);
+  private confirmationService = inject(ConfirmationService);
   private router = inject(Router);
   private translate = inject(TranslateService);
   public appState = inject(AppStateService);
@@ -53,6 +65,20 @@ export class DashboardPage implements OnInit, OnDestroy {
   loading = signal(true);
   currentTab = signal<'OVERVIEW' | 'MY_WORK'>('OVERVIEW');
   selectedViewMode = signal<string>('ALL');
+
+  // Office Appointments State
+  lawyers = signal<UserListDto[]>([]);
+  showAppointmentDialog = false;
+  editingAppointmentId: string | null = null;
+  savingAppointment = false;
+  appointmentForm = {
+    date: '',
+    time: '10:00',
+    personName: '',
+    location: '',
+    subject: '',
+    assistantLawyerId: null as string | null
+  };
 
   // Interactive Modals State
   showLawyerSessionsDialog = false;
@@ -96,8 +122,20 @@ export class DashboardPage implements OnInit, OnDestroy {
   }
 
   async ngOnInit() {
-    await this.loadStats();
+    await Promise.all([
+      this.loadStats(),
+      this.loadLawyers()
+    ]);
     this.initChartOptions();
+  }
+
+  async loadLawyers() {
+    try {
+      const list = await this.userManagementService.getLawyers();
+      this.lawyers.set(list);
+    } catch {
+      this.lawyers.set([]);
+    }
   }
 
   ngOnDestroy() {
@@ -445,5 +483,116 @@ export class DashboardPage implements OnInit, OnDestroy {
     } else {
       this.router.navigate(['/sessions']);
     }
+  }
+
+  // ==========================================
+  // Office Appointments Handlers
+  // ==========================================
+  openNewAppointmentModal() {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    this.editingAppointmentId = null;
+    this.appointmentForm = {
+      date: `${yyyy}-${mm}-${dd}`,
+      time: '10:00',
+      personName: '',
+      location: '',
+      subject: '',
+      assistantLawyerId: null
+    };
+    this.showAppointmentDialog = true;
+    this.cdr.markForCheck();
+  }
+
+  openEditAppointmentModal(apt: OfficeAppointmentDto) {
+    const d = new Date(apt.scheduledAt);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+
+    this.editingAppointmentId = apt.id;
+    this.appointmentForm = {
+      date: `${yyyy}-${mm}-${dd}`,
+      time: `${hh}:${min}`,
+      personName: apt.personName,
+      location: apt.location,
+      subject: apt.subject,
+      assistantLawyerId: apt.assistantLawyerId || null
+    };
+    this.showAppointmentDialog = true;
+    this.cdr.markForCheck();
+  }
+
+  async saveAppointment() {
+    if (this.savingAppointment) return;
+    if (!this.appointmentForm.date || !this.appointmentForm.time || !this.appointmentForm.personName.trim() || !this.appointmentForm.location.trim() || !this.appointmentForm.subject.trim()) {
+      return;
+    }
+
+    this.savingAppointment = true;
+    try {
+      const scheduledAt = new Date(`${this.appointmentForm.date}T${this.appointmentForm.time}:00`).toISOString();
+      const payload: SaveOfficeAppointmentDto = {
+        scheduledAt,
+        personName: this.appointmentForm.personName.trim(),
+        location: this.appointmentForm.location.trim(),
+        subject: this.appointmentForm.subject.trim(),
+        assistantLawyerId: this.appointmentForm.assistantLawyerId || null
+      };
+
+      if (this.editingAppointmentId) {
+        await this.dashboardService.updateOfficeAppointment(this.editingAppointmentId, payload);
+      } else {
+        await this.dashboardService.createOfficeAppointment(payload);
+      }
+
+      this.messageService.add({
+        severity: 'success',
+        summary: this.translate.instant('COMMON.SUCCESS'),
+        detail: this.translate.instant('DASHBOARD.APPOINTMENT_SAVED')
+      });
+      this.showAppointmentDialog = false;
+      await this.loadStats();
+    } catch (error) {
+      this.messageService.add({
+        severity: 'error',
+        summary: this.translate.instant('COMMON.ERROR'),
+        detail: this.translate.instant('COMMON.ERROR')
+      });
+    } finally {
+      this.savingAppointment = false;
+      this.cdr.markForCheck();
+    }
+  }
+
+  deleteAppointment(apt: OfficeAppointmentDto) {
+    this.confirmationService.confirm({
+      message: this.translate.instant('DASHBOARD.DELETE_APPOINTMENT_CONFIRM'),
+      header: this.translate.instant('COMMON.DELETE'),
+      icon: 'pi pi-exclamation-triangle',
+      acceptButtonStyleClass: 'p-button-danger p-button-sm',
+      rejectButtonStyleClass: 'p-button-text p-button-secondary p-button-sm',
+      accept: async () => {
+        try {
+          await this.dashboardService.deleteOfficeAppointment(apt.id);
+          this.messageService.add({
+            severity: 'success',
+            summary: this.translate.instant('COMMON.SUCCESS'),
+            detail: this.translate.instant('DASHBOARD.APPOINTMENT_DELETED')
+          });
+          await this.loadStats();
+        } catch {
+          this.messageService.add({
+            severity: 'error',
+            summary: this.translate.instant('COMMON.ERROR'),
+            detail: this.translate.instant('COMMON.ERROR')
+          });
+        }
+      }
+    });
   }
 }

@@ -57,6 +57,24 @@ export interface DashboardActionCaseDto {
   suspensionReason?: string;
 }
 
+export interface OfficeAppointmentDto {
+  id: string;
+  scheduledAt: string;
+  personName: string;
+  location: string;
+  subject: string;
+  assistantLawyerId?: string;
+  assistantLawyerName?: string;
+}
+
+export interface SaveOfficeAppointmentDto {
+  scheduledAt: string;
+  personName: string;
+  location: string;
+  subject: string;
+  assistantLawyerId?: string | null;
+}
+
 export interface PersonalWorkspaceDto {
   myActiveCasesCount: number;
   myUpcomingSessionsCount: number;
@@ -66,6 +84,7 @@ export interface PersonalWorkspaceDto {
   myActiveRegistrationsCount: number;
   myUpcomingSessions: DashboardSessionDto[];
   myActionCases: DashboardActionCaseDto[];
+  myOfficeAppointments: OfficeAppointmentDto[];
 }
 
 export interface DashboardStatsDto {
@@ -123,6 +142,7 @@ export interface DashboardStatsDto {
   // Firm-Wide Alerts & Upcoming
   upcomingSessions: DashboardSessionDto[];
   urgentActionCases: DashboardActionCaseDto[];
+  officeAppointments: OfficeAppointmentDto[];
 
   // Personal Workspace
   myWork: PersonalWorkspaceDto;
@@ -134,8 +154,27 @@ export interface DashboardStatsDto {
 export class DashboardService {
   private http = inject(HttpClient);
   private baseUrl = 'http://localhost:5137/api/dashboard';
+  private appointmentsUrl = 'http://localhost:5137/api/officeappointments';
 
   async getStats(): Promise<DashboardStatsDto> {
     return firstValueFrom(this.http.get<DashboardStatsDto>(`${this.baseUrl}/stats`));
+  }
+
+  async getOfficeAppointments(upcomingOnly = false): Promise<OfficeAppointmentDto[]> {
+    return firstValueFrom(
+      this.http.get<OfficeAppointmentDto[]>(`${this.appointmentsUrl}?upcomingOnly=${upcomingOnly}`)
+    );
+  }
+
+  async createOfficeAppointment(dto: SaveOfficeAppointmentDto): Promise<OfficeAppointmentDto> {
+    return firstValueFrom(this.http.post<OfficeAppointmentDto>(this.appointmentsUrl, dto));
+  }
+
+  async updateOfficeAppointment(id: string, dto: SaveOfficeAppointmentDto): Promise<OfficeAppointmentDto> {
+    return firstValueFrom(this.http.put<OfficeAppointmentDto>(`${this.appointmentsUrl}/${id}`, dto));
+  }
+
+  async deleteOfficeAppointment(id: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`${this.appointmentsUrl}/${id}`));
   }
 }

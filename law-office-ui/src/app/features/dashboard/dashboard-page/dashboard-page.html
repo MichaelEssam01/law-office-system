@@ -60,103 +60,103 @@
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
                 <!-- Cases -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/cases">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.CASES' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'DASHBOARD.ACTIVE_CASES' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.activeCasesCount }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-briefcase text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalCases }}</div>
-                        <div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-check-circle text-[10px]"></i>
-                            <span>{{ s.activeCasesCount }} {{ 'DASHBOARD.ACTIVE_CASES' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-2">
+                        <i class="pi pi-check-circle text-[10px]"></i>
+                        <span>{{ s.totalCases }} {{ 'DASHBOARD.TOTAL_CASES' | translate }}</span>
                     </div>
                 </div>
 
                 <!-- Contracts -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/contracts">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.CONTRACTS' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'DASHBOARD.ACTIVE_CONTRACTS' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.activeContractsCount }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-file-edit text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalContracts }}</div>
-                        <div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-clock text-[10px]"></i>
-                            <span>{{ s.activeContractsCount }} {{ 'DASHBOARD.ACTIVE_CONTRACTS' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-2">
+                        <i class="pi pi-clock text-[10px]"></i>
+                        <span>{{ s.totalContracts }} {{ 'DASHBOARD.TOTAL_CONTRACTS' | translate }}</span>
                     </div>
                 </div>
 
                 <!-- Companies -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/companies">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.COMPANIES' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'DASHBOARD.ACTIVE_COMPANIES' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.activeCompaniesCount }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-building text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalCompanies }}</div>
-                        <div class="text-[11px] text-purple-600 font-medium flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-check text-[10px]"></i>
-                            <span>{{ s.activeCompaniesCount }} {{ 'DASHBOARD.ACTIVE_COMPANIES' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-purple-600 font-medium flex items-center gap-1 mt-2">
+                        <i class="pi pi-check text-[10px]"></i>
+                        <span>{{ s.totalCompanies }} {{ 'DASHBOARD.TOTAL_COMPANIES' | translate }}</span>
                     </div>
                 </div>
 
                 <!-- Registrations -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/registrations">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.REGISTRATIONS' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'DASHBOARD.ACTIVE_REGISTRATIONS' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.activeRegistrationsCount }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-id-card text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalRegistrations }}</div>
-                        <div class="text-[11px] text-amber-600 font-medium flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-hourglass text-[10px]"></i>
-                            <span>{{ s.activeRegistrationsCount }} {{ 'DASHBOARD.ACTIVE_REGISTRATIONS' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-amber-600 font-medium flex items-center gap-1 mt-2">
+                        <i class="pi pi-hourglass text-[10px]"></i>
+                        <span>{{ s.totalRegistrations }} {{ 'DASHBOARD.TOTAL_REGISTRATIONS' | translate }}</span>
                     </div>
                 </div>
 
                 <!-- Sessions -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/sessions">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.SESSIONS' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'DASHBOARD.TODAY_SESSIONS' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.todaySessionsCount }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-calendar text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalSessions }}</div>
-                        <div class="text-[11px] text-rose-600 font-semibold flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-bell text-[10px]"></i>
-                            <span>{{ s.todaySessionsCount }} {{ 'DASHBOARD.TODAY_SESSIONS' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-rose-600 font-semibold flex items-center gap-1 mt-2">
+                        <i class="pi pi-bell text-[10px]"></i>
+                        <span>{{ s.totalSessions }} {{ 'DASHBOARD.TOTAL_SESSIONS' | translate }}</span>
                     </div>
                 </div>
 
                 <!-- Clients -->
                 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between" routerLink="/clients">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-500">{{ 'SIDEBAR.CLIENTS' | translate }}</span>
-                        <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-500 block">{{ 'SIDEBAR.CLIENTS' | translate }}</span>
+                            <div class="text-2xl font-bold text-slate-800 mt-0.5 leading-tight">{{ s.totalClients }}</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
                             <i class="pi pi-users text-sm"></i>
                         </div>
                     </div>
-                    <div class="mt-2">
-                        <div class="text-2xl font-bold text-slate-800">{{ s.totalClients }}</div>
-                        <div class="text-[11px] text-cyan-600 font-medium flex items-center gap-1 mt-0.5">
-                            <i class="pi pi-user text-[10px]"></i>
-                            <span>+{{ s.newClientsThisMonth }} {{ 'DASHBOARD.THIS_MONTH' | translate }}</span>
-                        </div>
+                    <div class="text-[11px] text-cyan-600 font-medium flex items-center gap-1 mt-2">
+                        <i class="pi pi-user text-[10px]"></i>
+                        <span>+{{ s.newClientsThisMonth }} {{ 'DASHBOARD.THIS_MONTH' | translate }}</span>
                     </div>
                 </div>
             </div>
@@ -517,6 +517,106 @@
                     }
                 </div>
             </div>
+
+            <!-- Office Appointments (مواعيد المكتب / المقابلات) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-4 md:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i class="pi pi-calendar-plus text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800">{{ 'DASHBOARD.OFFICE_APPOINTMENTS' | translate }}</h3>
+                            <span class="text-xs text-slate-400">{{ 'DASHBOARD.OFFICE_APPOINTMENTS_SUBTITLE' | translate }}</span>
+                        </div>
+                    </div>
+                    <button type="button" pButton
+                            icon="pi pi-plus"
+                            title="Add Appointment"
+                            [title]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            aria-label="Add Appointment"
+                            [attr.aria-label]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            [label]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            (click)="openNewAppointmentModal()"
+                            class="p-button-sm p-button-primary text-xs"></button>
+                </div>
+
+                @if (s.officeAppointments && s.officeAppointments.length > 0) {
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-start">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_DATE' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_TIME' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_PERSON' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_LOCATION' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_SUBJECT' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.ASSISTANT_LAWYER' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-center w-24">{{ 'COMMON.ACTIONS' | translate }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                @for (apt of s.officeAppointments; track apt.id) {
+                                    <tr class="hover:bg-indigo-50/40 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">
+                                            {{ apt.scheduledAt | date:'yyyy/MM/dd' }}
+                                        </td>
+                                        <td class="px-4 py-3 text-indigo-700 font-semibold whitespace-nowrap">
+                                            {{ apt.scheduledAt | date:'hh:mm a' }}
+                                        </td>
+                                        <td class="px-4 py-3 font-semibold text-slate-800">
+                                            <div class="flex items-center gap-1.5">
+                                                <i class="pi pi-user text-[11px] text-slate-400"></i>
+                                                <span>{{ apt.personName }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-slate-600">
+                                            <div class="flex items-center gap-1.5">
+                                                <i class="pi pi-map-marker text-[11px] text-rose-500"></i>
+                                                <span>{{ apt.location }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-slate-700 font-medium">
+                                            {{ apt.subject }}
+                                        </td>
+                                        <td class="px-4 py-3 text-slate-600">
+                                            @if (apt.assistantLawyerName) {
+                                                <span class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-semibold">
+                                                    <i class="pi pi-briefcase text-[10px]"></i>
+                                                    {{ apt.assistantLawyerName }}
+                                                </span>
+                                            } @else {
+                                                <span class="text-slate-400">-</span>
+                                            }
+                                        </td>
+                                        <td class="px-4 py-3 text-center whitespace-nowrap">
+                                            <div class="flex items-center justify-center gap-1">
+                                                <button type="button" pButton icon="pi pi-pencil"
+                                                        aria-label="Edit"
+                                                        [attr.aria-label]="'COMMON.EDIT' | translate"
+                                                        [pTooltip]="'COMMON.EDIT' | translate"
+                                                        (click)="openEditAppointmentModal(apt)"
+                                                        class="p-button-text p-button-secondary p-button-sm"></button>
+                                                <button type="button" pButton icon="pi pi-trash"
+                                                        aria-label="Delete"
+                                                        [attr.aria-label]="'COMMON.DELETE' | translate"
+                                                        [pTooltip]="'COMMON.DELETE' | translate"
+                                                        (click)="deleteAppointment(apt)"
+                                                        class="p-button-text p-button-danger p-button-sm"></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                } @else {
+                    <div class="p-8 text-center text-slate-400 text-xs">
+                        <i class="pi pi-calendar text-2xl mb-1 text-slate-300"></i>
+                        <p>{{ 'DASHBOARD.NO_APPOINTMENTS' | translate }}</p>
+                    </div>
+                }
+            </div>
         }
 
         <!-- ========================================== -->
@@ -663,6 +763,64 @@
                         </div>
                     }
                 </div>
+            </div>
+
+            <!-- My Office Appointments -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-4 md:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i class="pi pi-calendar-plus text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm md:text-base font-bold text-slate-800">{{ 'DASHBOARD.OFFICE_APPOINTMENTS' | translate }}</h3>
+                            <span class="text-xs text-slate-400">{{ 'DASHBOARD.OFFICE_APPOINTMENTS_SUBTITLE' | translate }}</span>
+                        </div>
+                    </div>
+                    <button type="button" pButton
+                            icon="pi pi-plus"
+                            title="Add Appointment"
+                            [title]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            aria-label="Add Appointment"
+                            [attr.aria-label]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            [label]="'DASHBOARD.ADD_APPOINTMENT' | translate"
+                            (click)="openNewAppointmentModal()"
+                            class="p-button-sm p-button-primary text-xs"></button>
+                </div>
+
+                @if (mw.myOfficeAppointments && mw.myOfficeAppointments.length > 0) {
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-start">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-100">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_DATE' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_TIME' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_PERSON' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_LOCATION' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.APPOINTMENT_SUBJECT' | translate }}</th>
+                                    <th class="px-4 py-3 font-semibold text-start">{{ 'DASHBOARD.ASSISTANT_LAWYER' | translate }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                @for (apt of mw.myOfficeAppointments; track apt.id) {
+                                    <tr class="hover:bg-indigo-50/40 transition-colors">
+                                        <td class="px-4 py-3 font-bold text-slate-800 whitespace-nowrap">{{ apt.scheduledAt | date:'yyyy/MM/dd' }}</td>
+                                        <td class="px-4 py-3 text-indigo-700 font-semibold whitespace-nowrap">{{ apt.scheduledAt | date:'hh:mm a' }}</td>
+                                        <td class="px-4 py-3 font-semibold text-slate-800">{{ apt.personName }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ apt.location }}</td>
+                                        <td class="px-4 py-3 text-slate-700 font-medium">{{ apt.subject }}</td>
+                                        <td class="px-4 py-3 text-slate-600">{{ apt.assistantLawyerName || '-' }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                } @else {
+                    <div class="p-8 text-center text-slate-400 text-xs">
+                        <i class="pi pi-calendar text-2xl mb-1 text-slate-300"></i>
+                        <p>{{ 'DASHBOARD.NO_APPOINTMENTS' | translate }}</p>
+                    </div>
+                }
             </div>
         }
     }
@@ -1015,4 +1173,82 @@
             </div>
         </ng-template>
     </p-dialog>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: Office Appointment Add / Edit     -->
+    <!-- ========================================== -->
+    <p-dialog [(visible)]="showAppointmentDialog"
+              [modal]="true"
+              [style]="{ width: '92vw', maxWidth: '560px' }"
+              [draggable]="false"
+              [resizable]="false"
+              [dismissableMask]="true"
+              [header]="(editingAppointmentId ? 'DASHBOARD.EDIT_APPOINTMENT' : 'DASHBOARD.ADD_APPOINTMENT') | translate">
+        <div class="space-y-4 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="aptDate" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_DATE' | translate }} *</label>
+                    <input id="aptDate" pInputText type="date" [(ngModel)]="appointmentForm.date" class="w-full" />
+                </div>
+                <div>
+                    <label for="aptTime" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_TIME' | translate }} *</label>
+                    <input id="aptTime" pInputText type="time" [(ngModel)]="appointmentForm.time" class="w-full" />
+                </div>
+            </div>
+
+            <div>
+                <label for="aptPerson" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_PERSON' | translate }} *</label>
+                <input id="aptPerson" pInputText type="text" [(ngModel)]="appointmentForm.personName" [placeholder]="'DASHBOARD.APPOINTMENT_PERSON' | translate" class="w-full" />
+            </div>
+
+            <div>
+                <label for="aptLocation" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_LOCATION' | translate }} *</label>
+                <input id="aptLocation" pInputText type="text" [(ngModel)]="appointmentForm.location" [placeholder]="'DASHBOARD.APPOINTMENT_LOCATION' | translate" class="w-full" />
+            </div>
+
+            <div>
+                <label for="aptSubject" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_SUBJECT' | translate }} *</label>
+                <input id="aptSubject" pInputText type="text" [(ngModel)]="appointmentForm.subject" [placeholder]="'DASHBOARD.APPOINTMENT_SUBJECT' | translate" class="w-full" />
+            </div>
+
+            <div>
+                <label for="aptLawyer" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.ASSISTANT_LAWYER' | translate }}</label>
+                <p-select inputId="aptLawyer"
+                          [options]="lawyers()"
+                          optionLabel="fullName"
+                          optionValue="id"
+                          [(ngModel)]="appointmentForm.assistantLawyerId"
+                          [placeholder]="'DASHBOARD.SELECT_ASSISTANT_LAWYER' | translate"
+                          [showClear]="true"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="w-full"></p-select>
+            </div>
+        </div>
+        <ng-template pTemplate="footer">
+            <div class="flex justify-end gap-2">
+                <button type="button" pButton
+                        (click)="showAppointmentDialog = false"
+                        title="Cancel"
+                        [title]="'COMMON.CANCEL' | translate"
+                        aria-label="Cancel"
+                        [attr.aria-label]="'COMMON.CANCEL' | translate"
+                        [label]="'COMMON.CANCEL' | translate"
+                        class="p-button-outlined p-button-secondary text-xs"></button>
+                <button type="button" pButton
+                        (click)="saveAppointment()"
+                        [disabled]="savingAppointment || !appointmentForm.date || !appointmentForm.time || !appointmentForm.personName.trim() || !appointmentForm.location.trim() || !appointmentForm.subject.trim()"
+                        icon="pi pi-check"
+                        title="Save"
+                        [title]="'COMMON.SAVE' | translate"
+                        aria-label="Save"
+                        [attr.aria-label]="'COMMON.SAVE' | translate"
+                        [label]="'COMMON.SAVE' | translate"
+                        class="p-button-primary text-xs"></button>
+            </div>
+        </ng-template>
+    </p-dialog>
+
+    <p-toast position="top-left"></p-toast>
+    <p-confirmDialog [style]="{ width: '420px' }"></p-confirmDialog>
 </div>

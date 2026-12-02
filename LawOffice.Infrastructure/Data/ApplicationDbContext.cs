@@ -30,6 +30,7 @@ public class ApplicationDbContext : IdentityDbContext<User, IdentityRole<Guid>, 
     public DbSet<UserSecurityLog> UserSecurityLogs { get; set; }
     public DbSet<UserNotificationSetting> UserNotificationSettings { get; set; }
     public DbSet<Notification> Notifications { get; set; }
+    public DbSet<OfficeAppointment> OfficeAppointments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -259,6 +260,16 @@ public class ApplicationDbContext : IdentityDbContext<User, IdentityRole<Guid>, 
                 .WithMany()
                 .HasForeignKey(n => n.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // OfficeAppointment Configuration
+        modelBuilder.Entity<OfficeAppointment>(entity =>
+        {
+            entity.HasOne(a => a.AssistantLawyer)
+                .WithMany()
+                .HasForeignKey(a => a.AssistantLawyerId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }
