@@ -819,6 +819,49 @@ namespace LawOffice.Infrastructure.Migrations
                     b.ToTable("Notifications");
                 });
 
+            modelBuilder.Entity("LawOffice.Domain.Entities.OfficeAppointment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AssistantLawyerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PersonName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ScheduledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssistantLawyerId");
+
+                    b.ToTable("OfficeAppointments");
+                });
+
             modelBuilder.Entity("LawOffice.Domain.Entities.Payment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1608,6 +1651,16 @@ namespace LawOffice.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LawOffice.Domain.Entities.OfficeAppointment", b =>
+                {
+                    b.HasOne("LawOffice.Domain.Entities.User", "AssistantLawyer")
+                        .WithMany()
+                        .HasForeignKey("AssistantLawyerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AssistantLawyer");
                 });
 
             modelBuilder.Entity("LawOffice.Domain.Entities.Payment", b =>
