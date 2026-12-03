@@ -65,18 +65,34 @@
               />
             </div>
 
-            <!-- Request Type + Other Request Type -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
-              <div class="md:col-span-6 flex flex-col gap-1.5">
-                <label class="text-sm font-bold text-slate-700 flex items-center gap-1">
+            <!-- Category, Request Type, Other Request Type & Urgency -->
+            <div class="grid grid-cols-1 md:grid-flow-col md:auto-cols-fr gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-sm font-bold text-slate-700 flex items-center gap-1">
+                  <span>{{ 'REGISTRATIONS.CATEGORY' | translate }}</span>
+                  <span class="text-red-500">*</span>
+                </span>
+                <p-select
+                  [options]="categories()"
+                  formControlName="category"
+                  optionLabel="label"
+                  optionValue="value"
+                  appendTo="body"
+                  (onChange)="onCategoryChange()"
+                  class="w-full !rounded-lg !border-slate-300 bg-white"
+                ></p-select>
+              </div>
+
+              <div class="flex flex-col gap-1.5 min-w-0">
+                <span class="text-sm font-bold text-slate-700 flex items-center gap-1">
                   <span>{{ 'REGISTRATIONS.REQUEST_TYPE' | translate }}</span>
                   <span class="text-red-500">*</span>
                   @if (isFieldInvalid('requestType')) {
                     <i class="pi pi-exclamation-circle text-red-500 text-xs ms-1 cursor-help" [pTooltip]="'COMMON.FIELD_REQUIRED' | translate"></i>
                   }
-                </label>
+                </span>
                 <p-select
-                  [options]="requestTypes()"
+                  [options]="getRequestTypeOptions()"
                   formControlName="requestType"
                   optionLabel="label"
                   optionValue="value"
@@ -89,9 +105,24 @@
               </div>
 
               @if (registrationForm.get('requestType')?.value === RegistrationRequestType.Other) {
-                <div class="md:col-span-6 flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 min-w-0">
                   <label for="otherRequestTypeInput" class="text-sm font-bold text-slate-700">{{ 'REGISTRATIONS.OTHER_REQUEST_TYPE' | translate }}</label>
                   <input id="otherRequestTypeInput" pInputText formControlName="otherRequestType" title="Other Request Type" placeholder="Other Request Type" [placeholder]="'REGISTRATIONS.OTHER_REQUEST_TYPE_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-sm bg-white" />
+                </div>
+              }
+
+              @if (registrationForm.get('category')?.value === 'OTHER') {
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <span class="text-sm font-bold text-slate-700">{{ 'REGISTRATIONS.URGENCY' | translate }}</span>
+                  <p-select
+                    [options]="urgencies()"
+                    formControlName="urgency"
+                    optionLabel="label"
+                    optionValue="value"
+                    appendTo="body"
+                    [placeholder]="'REGISTRATIONS.URGENCY' | translate"
+                    class="w-full !rounded-lg !border-slate-300 bg-white"
+                  ></p-select>
                 </div>
               }
             </div>
@@ -140,74 +171,176 @@
           </div>
         </p-tabpanel>
 
-        <!-- TAB 1: 6 Structured Procedures -->
+        <!-- TAB 1: Sequential Responsive Procedures -->
         <p-tabpanel [value]="1">
-          <div formArrayName="procedures" class="space-y-4 pt-3 max-h-[55vh] overflow-y-auto px-1">
-            @for (proc of procedures.controls; track $index; let i = $index) {
-              <div [formGroupName]="i" class="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3">
-                <div class="flex items-center gap-2 border-b border-slate-200 pb-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">
-                    {{ i + 1 }}
-                  </span>
-                  <i [class]="procedureStages[i].icon + ' text-indigo-600'"></i>
-                  <h4 class="font-bold text-slate-800 text-sm m-0">{{ procedureStages[i].labelKey | translate }}</h4>
+          <div class="pt-3 space-y-3">
+            <!-- Responsive Stepper Pills -->
+            <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
+              @for (stage of currentProcedureStages; track stage.type; let i = $index) {
+                @let unlocked = isProcedureUnlocked(i);
+                @let filled = isProcedureFilled(i);
+                @let isExpanded = expandedProcedureIndex() === i;
+                <button
+                  type="button"
+                  [disabled]="!unlocked"
+                  (click)="toggleProcedureStep(i)"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all border"
+                  [ngClass]="{
+                    'bg-indigo-600 text-white border-indigo-600 shadow-xs cursor-pointer': isExpanded && unlocked,
+                    'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 cursor-pointer': !isExpanded && filled && unlocked,
+                    'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer': !isExpanded && !filled && unlocked,
+                    'bg-slate-100 text-slate-400 border-slate-200 opacity-70 cursor-not-allowed': !unlocked
+                  }"
+                >
+                  <span>{{ i + 1 }}.</span>
+                  <span>{{ stage.labelKey | translate }}</span>
+                  @if (filled) {
+                    <i class="pi pi-check-circle text-[11px]"></i>
+                  } @else if (!unlocked) {
+                    <i class="pi pi-lock text-[10px]"></i>
+                  }
+                </button>
+              }
+            </div>
+
+            <!-- Sequential Collapsible Cards -->
+            <div formArrayName="procedures" class="space-y-3 max-h-[52vh] overflow-y-auto px-1">
+              @for (proc of procedures.controls; track $index; let i = $index) {
+                @let unlocked = isProcedureUnlocked(i);
+                @let filled = isProcedureFilled(i);
+                @let isExpanded = expandedProcedureIndex() === i;
+                <div
+                  [formGroupName]="i"
+                  class="rounded-xl border transition-all overflow-hidden"
+                  [ngClass]="{
+                    'bg-white border-indigo-300 shadow-xs': isExpanded && unlocked,
+                    'bg-slate-50/80 border-slate-200': !isExpanded && unlocked,
+                    'bg-slate-100/70 border-slate-200/80 opacity-75': !unlocked
+                  }"
+                >
+                  <!-- Step Header -->
+                  <button
+                    type="button"
+                    [disabled]="!unlocked"
+                    (click)="toggleProcedureStep(i)"
+                    class="w-full p-3.5 flex items-center justify-between gap-3 text-start transition-colors"
+                    [ngClass]="unlocked ? 'cursor-pointer hover:bg-slate-50/80' : 'cursor-not-allowed'"
+                  >
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span
+                        class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0"
+                        [ngClass]="{
+                          'bg-emerald-100 text-emerald-700': filled,
+                          'bg-indigo-100 text-indigo-700': !filled && unlocked,
+                          'bg-slate-200 text-slate-500': !unlocked
+                        }"
+                      >
+                        @if (filled) {
+                          <i class="pi pi-check text-xs"></i>
+                        } @else if (!unlocked) {
+                          <i class="pi pi-lock text-xs"></i>
+                        } @else {
+                          {{ i + 1 }}
+                        }
+                      </span>
+                      <i [class]="currentProcedureStages[i].icon + ' text-sm shrink-0'" [class.text-indigo-600]="unlocked" [class.text-slate-400]="!unlocked"></i>
+                      <h4 class="font-bold text-sm m-0 truncate" [class.text-slate-800]="unlocked" [class.text-slate-500]="!unlocked">
+                        {{ currentProcedureStages[i].labelKey | translate }}
+                      </h4>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                      @if (filled) {
+                        <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full">
+                          {{ 'REGISTRATIONS.STEP_COMPLETED' | translate }}
+                        </span>
+                      } @else if (!unlocked) {
+                        <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">
+                          {{ 'REGISTRATIONS.COMPLETE_PREVIOUS_STEP' | translate }}
+                        </span>
+                      }
+                      @if (unlocked) {
+                        <i class="pi text-xs text-slate-400" [class.pi-chevron-up]="isExpanded" [class.pi-chevron-down]="!isExpanded"></i>
+                      }
+                    </div>
+                  </button>
+
+                  <!-- Step Body (Only shown when unlocked & expanded) -->
+                  @if (unlocked && isExpanded) {
+                    <div class="p-4 pt-2 border-t border-slate-100 space-y-3 bg-slate-50/40">
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                          <label class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.PROCEDURE_START_DATE' | translate }}</label>
+                          <p-datepicker
+                            formControlName="startDate"
+                            appendTo="body"
+                            dateFormat="yy-mm-dd"
+                            [showIcon]="true"
+                            class="w-full"
+                            inputStyleClass="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white"
+                          ></p-datepicker>
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                          <label class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.RESPONSIBLE_LAWYER' | translate }}</label>
+                          <p-select
+                            [options]="lawyers()"
+                            formControlName="responsibleLawyerId"
+                            optionLabel="fullName"
+                            optionValue="id"
+                            [filter]="true"
+                            appAutoSelectFilter
+                            [showClear]="true"
+                            appendTo="body"
+                            [placeholder]="'CASES.SELECT_LAWYER' | translate"
+                            class="w-full !rounded-lg !border-slate-300 text-xs bg-white"
+                          ></p-select>
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                          <label [for]="'procCompleted_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.COMPLETED_WORK' | translate }}</label>
+                          <input [id]="'procCompleted_' + i" pInputText formControlName="completedWork" title="Completed Work" placeholder="Completed Work" [placeholder]="'REGISTRATIONS.COMPLETED_WORK_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                          <label [for]="'procObstacles_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.OBSTACLES' | translate }}</label>
+                          <input [id]="'procObstacles_' + i" pInputText formControlName="obstacles" title="Obstacles" placeholder="Obstacles" [placeholder]="'REGISTRATIONS.OBSTACLES_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1">
+                          <label [for]="'procRequired_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.REQUIRED_ACTION' | translate }}</label>
+                          <input [id]="'procRequired_' + i" pInputText formControlName="requiredAction" title="Required Action" placeholder="Required Action" [placeholder]="'REGISTRATIONS.REQUIRED_ACTION_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                          <label [for]="'procNotes_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.NOTES' | translate }}</label>
+                          <input [id]="'procNotes_' + i" pInputText formControlName="notes" title="Notes" placeholder="Notes" [placeholder]="'CASES.NOTES_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
+                        </div>
+                      </div>
+
+                      @if (i < currentProcedureStages.length - 1) {
+                        <div class="flex justify-end pt-1">
+                          <p-button
+                            type="button"
+                            [label]="'REGISTRATIONS.NEXT_STEP' | translate"
+                            icon="pi pi-arrow-left"
+                            iconPos="right"
+                            size="small"
+                            [disabled]="!filled"
+                            (onClick)="goToNextProcedureStep(i)"
+                            styleClass="!text-xs !py-1.5 !px-3"
+                          ></p-button>
+                        </div>
+                      }
+                    </div>
+                  }
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div class="flex flex-col gap-1">
-                    <label class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.PROCEDURE_START_DATE' | translate }}</label>
-                    <p-datepicker
-                      formControlName="startDate"
-                      appendTo="body"
-                      dateFormat="yy-mm-dd"
-                      [showIcon]="true"
-                      class="w-full"
-                      inputStyleClass="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white"
-                    ></p-datepicker>
-                  </div>
-
-                  <div class="flex flex-col gap-1">
-                    <label class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.RESPONSIBLE_LAWYER' | translate }}</label>
-                    <p-select
-                      [options]="lawyers()"
-                      formControlName="responsibleLawyerId"
-                      optionLabel="fullName"
-                      optionValue="id"
-                      [filter]="true"
-                      appAutoSelectFilter
-                      [showClear]="true"
-                      appendTo="body"
-                      [placeholder]="'CASES.SELECT_LAWYER' | translate"
-                      class="w-full !rounded-lg !border-slate-300 text-xs bg-white"
-                    ></p-select>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div class="flex flex-col gap-1">
-                    <label [for]="'procCompleted_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.COMPLETED_WORK' | translate }}</label>
-                    <input [id]="'procCompleted_' + i" pInputText formControlName="completedWork" title="Completed Work" placeholder="Completed Work" [placeholder]="'REGISTRATIONS.COMPLETED_WORK_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
-                  </div>
-
-                  <div class="flex flex-col gap-1">
-                    <label [for]="'procObstacles_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.OBSTACLES' | translate }}</label>
-                    <input [id]="'procObstacles_' + i" pInputText formControlName="obstacles" title="Obstacles" placeholder="Obstacles" [placeholder]="'REGISTRATIONS.OBSTACLES_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div class="flex flex-col gap-1">
-                    <label [for]="'procRequired_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.REQUIRED_ACTION' | translate }}</label>
-                    <input [id]="'procRequired_' + i" pInputText formControlName="requiredAction" title="Required Action" placeholder="Required Action" [placeholder]="'REGISTRATIONS.REQUIRED_ACTION_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
-                  </div>
-
-                  <div class="flex flex-col gap-1">
-                    <label [for]="'procNotes_' + i" class="text-xs font-bold text-slate-600">{{ 'REGISTRATIONS.NOTES' | translate }}</label>
-                    <input [id]="'procNotes_' + i" pInputText formControlName="notes" title="Notes" placeholder="Notes" [placeholder]="'CASES.NOTES_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-xs bg-white" />
-                  </div>
-                </div>
-              </div>
-            }
+              }
+            </div>
           </div>
         </p-tabpanel>
 

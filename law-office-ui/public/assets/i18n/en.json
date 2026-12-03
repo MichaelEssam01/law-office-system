@@ -977,6 +977,17 @@
     "REGISTRATION_NUMBER": "Registration Code",
     "AUTHORITY": "Authority",
     "AUTHORITY_PLACEHOLDER": "Enter authority name (e.g. Real Estate Publicity)...",
+    "CATEGORY": "Registration Category",
+    "CATEGORIES": {
+      "REAL_ESTATE": "Real Estate Registry",
+      "OTHER": "Other"
+    },
+    "URGENCY": "Status / Priority",
+    "URGENCIES": {
+      "NORMAL": "Normal",
+      "URGENT": "Urgent",
+      "VERY_URGENT": "Very Urgent"
+    },
     "REQUEST_TYPE": "Request Type",
     "OTHER_REQUEST_TYPE": "Other Request Type",
     "OTHER_REQUEST_TYPE_PLACEHOLDER": "Specify request type...",
@@ -1010,6 +1021,10 @@
       "AMICABLE_PARTITION": "Amicable Partition",
       "PETITION_PUBLICATION": "Petition Publication",
       "JUDGMENT_PUBLICATION": "Judgment Publication",
+      "COMMERCIAL_REGISTRY": "Commercial Registry",
+      "TRADEMARK": "Trademark",
+      "INTELLECTUAL_PROPERTY": "Intellectual Property",
+      "PATENT": "Patent",
       "OTHER": "Other"
     },
     "PROCEDURES": {
@@ -1018,8 +1033,13 @@
       "DRAFT_PROJECT": "Draft Project",
       "TECHNICAL_REVIEW": "Technical Review",
       "FINANCIAL_REVIEW": "Financial Review",
-      "PUBLICATION": "Publication"
+      "PUBLICATION": "Publication",
+      "FOLLOW_UP": "Follow-up",
+      "REVIEW": "Review"
     },
+    "COMPLETE_PREVIOUS_STEP": "Complete the previous step to unlock",
+    "STEP_COMPLETED": "Completed",
+    "NEXT_STEP": "Next Step",
     "SEARCH_PLACEHOLDER": "Search by code, authority, client...",
     "ALL_TYPES": "All Request Types",
     "DELETE_CONFIRM_MESSAGE": "Are you sure you want to delete registration {{number}}?",

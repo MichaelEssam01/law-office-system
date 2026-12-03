@@ -105,6 +105,10 @@ export class RegistrationsPage implements OnInit {
       { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.AMICABLE_PARTITION'), value: RegistrationRequestType.AmicablePartition },
       { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.PETITION_PUBLICATION'), value: RegistrationRequestType.PetitionPublication },
       { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.JUDGMENT_PUBLICATION'), value: RegistrationRequestType.JudgmentPublication },
+      { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.COMMERCIAL_REGISTRY'), value: RegistrationRequestType.CommercialRegistry },
+      { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.TRADEMARK'), value: RegistrationRequestType.Trademark },
+      { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.INTELLECTUAL_PROPERTY'), value: RegistrationRequestType.IntellectualProperty },
+      { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.PATENT'), value: RegistrationRequestType.Patent },
       { label: this.translate.instant('REGISTRATIONS.REQUEST_TYPES.OTHER'), value: RegistrationRequestType.Other }
     ]);
   }
@@ -223,18 +227,37 @@ export class RegistrationsPage implements OnInit {
   }
 
   getRequestTypeLabel(type?: RegistrationRequestType | null, otherText?: string): string {
-    if (type === RegistrationRequestType.Other && otherText) return otherText;
-    switch (type) {
-      case RegistrationRequestType.InheritancePublication: return 'REGISTRATIONS.REQUEST_TYPES.INHERITANCE_PUBLICATION';
-      case RegistrationRequestType.BareOwnershipSale: return 'REGISTRATIONS.REQUEST_TYPES.BARE_OWNERSHIP_SALE';
-      case RegistrationRequestType.UsufructSale: return 'REGISTRATIONS.REQUEST_TYPES.USUFRUCT_SALE';
-      case RegistrationRequestType.FullOwnershipSale: return 'REGISTRATIONS.REQUEST_TYPES.FULL_OWNERSHIP_SALE';
-      case RegistrationRequestType.Lease: return 'REGISTRATIONS.REQUEST_TYPES.LEASE';
-      case RegistrationRequestType.Mortgage: return 'REGISTRATIONS.REQUEST_TYPES.MORTGAGE';
-      case RegistrationRequestType.AmicablePartition: return 'REGISTRATIONS.REQUEST_TYPES.AMICABLE_PARTITION';
-      case RegistrationRequestType.PetitionPublication: return 'REGISTRATIONS.REQUEST_TYPES.PETITION_PUBLICATION';
-      case RegistrationRequestType.JudgmentPublication: return 'REGISTRATIONS.REQUEST_TYPES.JUDGMENT_PUBLICATION';
-      default: return 'REGISTRATIONS.REQUEST_TYPES.OTHER';
+    let customOther = otherText || '';
+    let urgencySuffix = '';
+    if (customOther.trim().startsWith('{')) {
+      try {
+        const meta = JSON.parse(customOther);
+        customOther = meta.otherText || '';
+        if (meta.urgency) {
+          urgencySuffix = ` (${this.translate.instant(`REGISTRATIONS.URGENCIES.${meta.urgency}`)})`;
+        }
+      } catch {
+        // Keep plain string
+      }
     }
+
+    if (type === RegistrationRequestType.Other && customOther) return `${customOther}${urgencySuffix}`;
+    let key = 'REGISTRATIONS.REQUEST_TYPES.OTHER';
+    switch (type) {
+      case RegistrationRequestType.InheritancePublication: key = 'REGISTRATIONS.REQUEST_TYPES.INHERITANCE_PUBLICATION'; break;
+      case RegistrationRequestType.BareOwnershipSale: key = 'REGISTRATIONS.REQUEST_TYPES.BARE_OWNERSHIP_SALE'; break;
+      case RegistrationRequestType.UsufructSale: key = 'REGISTRATIONS.REQUEST_TYPES.USUFRUCT_SALE'; break;
+      case RegistrationRequestType.FullOwnershipSale: key = 'REGISTRATIONS.REQUEST_TYPES.FULL_OWNERSHIP_SALE'; break;
+      case RegistrationRequestType.Lease: key = 'REGISTRATIONS.REQUEST_TYPES.LEASE'; break;
+      case RegistrationRequestType.Mortgage: key = 'REGISTRATIONS.REQUEST_TYPES.MORTGAGE'; break;
+      case RegistrationRequestType.AmicablePartition: key = 'REGISTRATIONS.REQUEST_TYPES.AMICABLE_PARTITION'; break;
+      case RegistrationRequestType.PetitionPublication: key = 'REGISTRATIONS.REQUEST_TYPES.PETITION_PUBLICATION'; break;
+      case RegistrationRequestType.JudgmentPublication: key = 'REGISTRATIONS.REQUEST_TYPES.JUDGMENT_PUBLICATION'; break;
+      case RegistrationRequestType.CommercialRegistry: key = 'REGISTRATIONS.REQUEST_TYPES.COMMERCIAL_REGISTRY'; break;
+      case RegistrationRequestType.Trademark: key = 'REGISTRATIONS.REQUEST_TYPES.TRADEMARK'; break;
+      case RegistrationRequestType.IntellectualProperty: key = 'REGISTRATIONS.REQUEST_TYPES.INTELLECTUAL_PROPERTY'; break;
+      case RegistrationRequestType.Patent: key = 'REGISTRATIONS.REQUEST_TYPES.PATENT'; break;
+    }
+    return `${this.translate.instant(key)}${urgencySuffix}`;
   }
 }

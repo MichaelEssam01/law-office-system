@@ -138,7 +138,11 @@ public enum RegistrationRequestType
     AmicablePartition = 6,      // قسمة رضائية
     PetitionRegistration = 7,   // إشهار صحيفة
     JudgmentRegistration = 8,   // إشهار حكم
-    Other = 9                   // أخرى
+    Other = 9,                  // أخرى
+    CommercialRegistry = 10,    // قسم تجاري
+    Trademark = 11,             // علامة تجارية
+    IntellectualProperty = 12,  // حقوق ملكية فكرية
+    Patent = 13                 // براءة اختراع
 }
 
 public enum RegistrationProcedureType
@@ -148,7 +152,9 @@ public enum RegistrationProcedureType
     DraftProject = 2,    // مشروع
     TechnicalReview = 3, // مراجعة فنية
     FinancialReview = 4, // مراجعة مالية
-    Publication = 5      // إشهار
+    Publication = 5,     // إشهار (ملغى)
+    FollowUp = 6,        // متابعة
+    Review = 7           // مراجعة
 }
 
 public enum CompanyStatus

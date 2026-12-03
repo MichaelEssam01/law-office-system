@@ -977,6 +977,17 @@
     "REGISTRATION_NUMBER": "كود التسجيل",
     "AUTHORITY": "الجهة",
     "AUTHORITY_PLACEHOLDER": "أدخل اسم الجهة (مثال: الشهر العقاري / المساحة)...",
+    "CATEGORY": "فئة التسجيل",
+    "CATEGORIES": {
+      "REAL_ESTATE": "شهر عقاري",
+      "OTHER": "أخرى"
+    },
+    "URGENCY": "الحالة",
+    "URGENCIES": {
+      "NORMAL": "عادي",
+      "URGENT": "مستعجل",
+      "VERY_URGENT": "عاجل جداً"
+    },
     "REQUEST_TYPE": "نوع الطلب",
     "OTHER_REQUEST_TYPE": "نوع طلب آخر",
     "OTHER_REQUEST_TYPE_PLACEHOLDER": "حدد نوع الطلب...",
@@ -1010,6 +1021,10 @@
       "AMICABLE_PARTITION": "قسمة رضائية",
       "PETITION_PUBLICATION": "إشهار صحيفة",
       "JUDGMENT_PUBLICATION": "إشهار حكم",
+      "COMMERCIAL_REGISTRY": "قسم تجاري",
+      "TRADEMARK": "علامة تجارية",
+      "INTELLECTUAL_PROPERTY": "حقوق ملكية فكرية",
+      "PATENT": "براءة اختراع",
       "OTHER": "أخرى"
     },
     "PROCEDURES": {
@@ -1018,8 +1033,13 @@
       "DRAFT_PROJECT": "مشروع",
       "TECHNICAL_REVIEW": "مراجعة فنية",
       "FINANCIAL_REVIEW": "مراجعة مالية",
-      "PUBLICATION": "إشهار"
+      "PUBLICATION": "إشهار",
+      "FOLLOW_UP": "متابعة",
+      "REVIEW": "مراجعة"
     },
+    "COMPLETE_PREVIOUS_STEP": "أكمل المرحلة السابقة لفتح هذه الخطوة",
+    "STEP_COMPLETED": "مكتملة",
+    "NEXT_STEP": "المرحلة التالية",
     "SEARCH_PLACEHOLDER": "بحث بكود التسجيل، الجهة، الموكل...",
     "ALL_TYPES": "كل أنواع الطلبات",
     "DELETE_CONFIRM_MESSAGE": "هل أنت متأكد من حذف التسجيل رقم {{number}}؟",
