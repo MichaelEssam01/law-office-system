@@ -907,7 +907,57 @@
       "MARRIAGE": "Marriage",
       "EXPLOITATION": "Exploitation",
       "USUFRUCT": "Usufruct",
+      "AMICABLE_PARTITION": "Amicable Partition",
       "OTHER": "Other"
+    },
+    "CAPACITIES": {
+      "ISSUED_BY": "Issued By",
+      "ISSUED_TO": "Issued To"
+    },
+    "SALE_SCOPE": "Scope",
+    "SALE_SCOPES": {
+      "SHARE": "Share",
+      "FULL": "Full"
+    },
+    "SALE_RIGHT_TYPE": "Right Type",
+    "SALE_RIGHT_TYPES": {
+      "BARE_OWNERSHIP": "Bare Ownership",
+      "USUFRUCT": "Usufruct",
+      "BARE_AND_USUFRUCT": "Bare Ownership & Usufruct"
+    },
+    "COMPANY_ACTION": "Company Action",
+    "COMPANY_ACTIONS": {
+      "FORMATION": "Company Formation",
+      "AMENDMENT": "Company Amendment",
+      "LIQUIDATION": "Company Liquidation & Dissolution"
+    },
+    "COMPANY_CATEGORY": "Company Category",
+    "COMPANY_CATEGORIES": {
+      "PERSONS": "Partnerships (Persons)",
+      "CAPITAL": "Corporations (Capital)"
+    },
+    "COMPANY_LEGAL_FORM": "Legal Form",
+    "COMPANY_LEGAL_FORMS": {
+      "SOLIDARITY": "General Partnership",
+      "LIMITED_PARTNERSHIP": "Limited Partnership",
+      "JOINT_VENTURE": "Joint Venture",
+      "DE_FACTO": "De Facto Company",
+      "JOINT_STOCK": "Joint Stock Company",
+      "LLC": "Limited Liability Company (LLC)",
+      "PARTNERSHIP_LIMITED_BY_SHARES": "Partnership Limited by Shares",
+      "ONE_PERSON": "One Person Company"
+    },
+    "COMPANY_AMENDMENT_ITEM": "Amendment Item",
+    "COMPANY_AMENDMENT_ITEMS": {
+      "PARTIES": "Parties",
+      "TRADE_NAME": "Trade Name",
+      "CAPITAL": "Capital",
+      "PURPOSE": "Purpose",
+      "MANAGEMENT_SIGNING": "Management & Signing Authority",
+      "BOARD_FORMATION": "Board of Directors Formation",
+      "BOARD_POWERS": "Board of Directors Powers",
+      "BOARD_TERM": "Board of Directors Term",
+      "CHANGE_MANAGER": "Change Manager"
     },
     "SEARCH_PLACEHOLDER": "Search by code, subject, client...",
     "ALL_TYPES": "All Contract Types",

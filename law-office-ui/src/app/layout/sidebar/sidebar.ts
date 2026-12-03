@@ -36,7 +36,7 @@ export class Sidebar {
   menuItems: { label: string, key: string, icon: string, routerLink: string, active: boolean, permission?: string }[] = [
     { label: 'الرئيسية', key: 'DASHBOARD', icon: 'pi pi-home', routerLink: '/dashboard', active: true },
     { label: 'العملاء', key: 'CLIENTS', icon: 'pi pi-users', routerLink: '/clients', active: false, permission: 'Clients.View' },
-    { label: 'الجلسات', key: 'SESSIONS', icon: 'pi pi-calendar', routerLink: '/sessions', active: false, permission: 'Sessions.View' },
+    { label: 'الأجندة', key: 'SESSIONS', icon: 'pi pi-calendar', routerLink: '/sessions', active: false, permission: 'Sessions.View' },
     { label: 'المالية', key: 'FINANCE', icon: 'pi pi-wallet', routerLink: '/finance', active: false, permission: 'Finance.View' },
     { label: 'المستندات', key: 'DOCUMENTS', icon: 'pi pi-file', routerLink: '/documents', active: false, permission: 'Documents.View' },
   ];

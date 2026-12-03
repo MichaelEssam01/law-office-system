@@ -246,6 +246,7 @@ export class ClientsPage implements OnInit {
       'Marriage': 'CONTRACTS.TYPES.MARRIAGE',
       'Exploitation': 'CONTRACTS.TYPES.EXPLOITATION',
       'Usufruct': 'CONTRACTS.TYPES.USUFRUCT',
+      'AmicablePartition': 'CONTRACTS.TYPES.AMICABLE_PARTITION',
       'Other': 'CONTRACTS.TYPES.OTHER'
     };
     return keyMap[type] ? this.translate.instant(keyMap[type]) : type;

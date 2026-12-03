@@ -14,6 +14,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import {
   ContractDetailDto,
   ContractStatus,
+  ContractSubDetails,
   ContractType,
   ContractPartyDto
 } from '../../../core/services/contract.service';
@@ -71,6 +72,12 @@ export class ContractDialog implements OnInit, OnChanges {
     closedDate: [null as Date | null],
     contractType: [null as ContractType | null, Validators.required],
     otherContractType: [''],
+    saleScope: [null as string | null],
+    saleRightType: [null as string | null],
+    companyAction: [null as string | null],
+    companyCategory: [null as string | null],
+    companyLegalForm: [null as string | null],
+    companyAmendmentItem: [null as string | null],
     fileNumber: [''],
     fileYear: [null as Date | null],
     fileColor: [''],
@@ -86,6 +93,12 @@ export class ContractDialog implements OnInit, OnChanges {
   statuses = signal<any[]>([]);
   contractTypes = signal<any[]>([]);
   partyCapacities = signal<any[]>([]);
+  saleScopes = signal<any[]>([]);
+  saleRightTypes = signal<any[]>([]);
+  companyActions = signal<any[]>([]);
+  companyCategories = signal<any[]>([]);
+  personsLegalForms = signal<any[]>([]);
+  capitalLegalForms = signal<any[]>([]);
 
   ContractStatus = ContractStatus;
   ContractType = ContractType;
@@ -112,6 +125,17 @@ export class ContractDialog implements OnInit, OnChanges {
         this.otherParties.clear();
 
         if (this.contract) {
+          let parsedSub: ContractSubDetails = {};
+          let otherText = this.contract.otherContractType || '';
+          if (otherText.trim().startsWith('{')) {
+            try {
+              parsedSub = JSON.parse(otherText);
+              otherText = '';
+            } catch {
+              // Keep as plain text if not valid JSON
+            }
+          }
+
           this.contractForm.patchValue({
             id: this.contract.id,
             contractNumber: this.contract.contractNumber,
@@ -121,7 +145,13 @@ export class ContractDialog implements OnInit, OnChanges {
             startDate: this.contract.startDate ? new Date(this.contract.startDate) : null,
             closedDate: this.contract.closedDate ? new Date(this.contract.closedDate) : null,
             contractType: this.contract.contractType,
-            otherContractType: this.contract.otherContractType || '',
+            otherContractType: otherText,
+            saleScope: parsedSub.saleScope || null,
+            saleRightType: parsedSub.saleRightType || null,
+            companyAction: parsedSub.companyAction || null,
+            companyCategory: parsedSub.companyCategory || null,
+            companyLegalForm: parsedSub.companyLegalForm || null,
+            companyAmendmentItem: parsedSub.companyAmendmentItem || null,
             fileNumber: this.contract.fileNumber || '',
             fileYear: this.contract.fileYear ? new Date(this.contract.fileYear, 0, 1) : null,
             fileColor: this.contract.fileColor || '',
@@ -157,25 +187,131 @@ export class ContractDialog implements OnInit, OnChanges {
     ]);
 
     this.contractTypes.set([
-      { label: this.translate.instant('CONTRACTS.TYPES.LEASE'), value: ContractType.Lease },
       { label: this.translate.instant('CONTRACTS.TYPES.SALE'), value: ContractType.Sale },
       { label: this.translate.instant('CONTRACTS.TYPES.GIFT'), value: ContractType.Gift },
-      { label: this.translate.instant('CONTRACTS.TYPES.PARTNERSHIP'), value: ContractType.Partnership },
       { label: this.translate.instant('CONTRACTS.TYPES.MORTGAGE'), value: ContractType.Mortgage },
+      { label: this.translate.instant('CONTRACTS.TYPES.AMICABLE_PARTITION'), value: ContractType.AmicablePartition },
+      { label: this.translate.instant('CONTRACTS.TYPES.LEASE'), value: ContractType.Lease },
+      { label: this.translate.instant('CONTRACTS.TYPES.USUFRUCT'), value: ContractType.Usufruct },
+      { label: this.translate.instant('CONTRACTS.TYPES.PARTNERSHIP'), value: ContractType.Partnership },
       { label: this.translate.instant('CONTRACTS.TYPES.CONTRACTING'), value: ContractType.Contracting },
       { label: this.translate.instant('CONTRACTS.TYPES.CONSULTING'), value: ContractType.Consulting },
+      { label: this.translate.instant('CONTRACTS.TYPES.EXPLOITATION'), value: ContractType.Exploitation },
       { label: this.translate.instant('CONTRACTS.TYPES.EMPLOYMENT'), value: ContractType.Employment },
       { label: this.translate.instant('CONTRACTS.TYPES.MARRIAGE'), value: ContractType.Marriage },
-      { label: this.translate.instant('CONTRACTS.TYPES.EXPLOITATION'), value: ContractType.Exploitation },
-      { label: this.translate.instant('CONTRACTS.TYPES.USUFRUCT'), value: ContractType.Usufruct },
       { label: this.translate.instant('CONTRACTS.TYPES.OTHER'), value: ContractType.Other }
     ]);
 
     this.partyCapacities.set([
-      { label: this.translate.instant('CASES.CAPACITIES.PLAINTIFF'), value: PartyCapacity.Plaintiff },
-      { label: this.translate.instant('CASES.CAPACITIES.DEFENDANT'), value: PartyCapacity.Defendant },
-      { label: this.translate.instant('CASES.CAPACITIES.OTHER'), value: PartyCapacity.Other }
+      { label: this.translate.instant('CONTRACTS.CAPACITIES.ISSUED_BY'), value: PartyCapacity.Plaintiff },
+      { label: this.translate.instant('CONTRACTS.CAPACITIES.ISSUED_TO'), value: PartyCapacity.Defendant }
     ]);
+
+    this.saleScopes.set([
+      { label: this.translate.instant('CONTRACTS.SALE_SCOPES.SHARE'), value: 'SHARE' },
+      { label: this.translate.instant('CONTRACTS.SALE_SCOPES.FULL'), value: 'FULL' }
+    ]);
+
+    this.saleRightTypes.set([
+      { label: this.translate.instant('CONTRACTS.SALE_RIGHT_TYPES.BARE_OWNERSHIP'), value: 'BARE_OWNERSHIP' },
+      { label: this.translate.instant('CONTRACTS.SALE_RIGHT_TYPES.USUFRUCT'), value: 'USUFRUCT' },
+      { label: this.translate.instant('CONTRACTS.SALE_RIGHT_TYPES.BARE_AND_USUFRUCT'), value: 'BARE_AND_USUFRUCT' }
+    ]);
+
+    this.companyActions.set([
+      { label: this.translate.instant('CONTRACTS.COMPANY_ACTIONS.FORMATION'), value: 'FORMATION' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_ACTIONS.AMENDMENT'), value: 'AMENDMENT' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_ACTIONS.LIQUIDATION'), value: 'LIQUIDATION' }
+    ]);
+
+    this.companyCategories.set([
+      { label: this.translate.instant('CONTRACTS.COMPANY_CATEGORIES.PERSONS'), value: 'PERSONS' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_CATEGORIES.CAPITAL'), value: 'CAPITAL' }
+    ]);
+
+    this.personsLegalForms.set([
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.SOLIDARITY'), value: 'SOLIDARITY' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.LIMITED_PARTNERSHIP'), value: 'LIMITED_PARTNERSHIP' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.JOINT_VENTURE'), value: 'JOINT_VENTURE' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.DE_FACTO'), value: 'DE_FACTO' }
+    ]);
+
+    this.capitalLegalForms.set([
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.JOINT_STOCK'), value: 'JOINT_STOCK' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.LLC'), value: 'LLC' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.PARTNERSHIP_LIMITED_BY_SHARES'), value: 'PARTNERSHIP_LIMITED_BY_SHARES' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_LEGAL_FORMS.ONE_PERSON'), value: 'ONE_PERSON' }
+    ]);
+  }
+
+  getCompanyLegalForms(): any[] {
+    const action = this.contractForm.get('companyAction')?.value;
+    if (action === 'FORMATION') {
+      const cat = this.contractForm.get('companyCategory')?.value;
+      if (cat === 'PERSONS') return this.personsLegalForms();
+      if (cat === 'CAPITAL') return this.capitalLegalForms();
+      return [];
+    }
+    if (action === 'AMENDMENT') {
+      return [...this.capitalLegalForms(), ...this.personsLegalForms()];
+    }
+    return [];
+  }
+
+  getCompanyAmendmentItems(): any[] {
+    const items = [
+      { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.PARTIES'), value: 'PARTIES' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.TRADE_NAME'), value: 'TRADE_NAME' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.CAPITAL'), value: 'CAPITAL' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.PURPOSE'), value: 'PURPOSE' },
+      { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.MANAGEMENT_SIGNING'), value: 'MANAGEMENT_SIGNING' }
+    ];
+
+    const legalForm = this.contractForm.get('companyLegalForm')?.value;
+    if (legalForm === 'JOINT_STOCK') {
+      items.push(
+        { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.BOARD_FORMATION'), value: 'BOARD_FORMATION' },
+        { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.BOARD_POWERS'), value: 'BOARD_POWERS' },
+        { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.BOARD_TERM'), value: 'BOARD_TERM' }
+      );
+    } else if (legalForm === 'LLC') {
+      items.push(
+        { label: this.translate.instant('CONTRACTS.COMPANY_AMENDMENT_ITEMS.CHANGE_MANAGER'), value: 'CHANGE_MANAGER' }
+      );
+    }
+    return items;
+  }
+
+  onContractTypeChange() {
+    this.contractForm.patchValue({
+      otherContractType: '',
+      saleScope: null,
+      saleRightType: null,
+      companyAction: null,
+      companyCategory: null,
+      companyLegalForm: null,
+      companyAmendmentItem: null
+    });
+  }
+
+  onSaleScopeChange() {
+    this.contractForm.patchValue({ saleRightType: null });
+  }
+
+  onCompanyActionChange() {
+    this.contractForm.patchValue({
+      companyCategory: null,
+      companyLegalForm: null,
+      companyAmendmentItem: null
+    });
+  }
+
+  onCompanyCategoryChange() {
+    this.contractForm.patchValue({ companyLegalForm: null });
+  }
+
+  onCompanyLegalFormChange() {
+    this.contractForm.patchValue({ companyAmendmentItem: null });
   }
 
   get clientParties(): FormArray {
@@ -355,6 +491,29 @@ export class ContractDialog implements OnInit, OnChanges {
       });
     }
 
+    let otherContractTypeValue: string | null = null;
+    if (raw.contractType === ContractType.Other) {
+      otherContractTypeValue = raw.otherContractType || null;
+    } else if (raw.contractType === ContractType.Sale || raw.contractType === ContractType.Gift) {
+      if (raw.saleScope || raw.saleRightType) {
+        const sub: ContractSubDetails = {
+          saleScope: raw.saleScope || null,
+          saleRightType: raw.saleRightType || null
+        };
+        otherContractTypeValue = JSON.stringify(sub);
+      }
+    } else if (raw.contractType === ContractType.Partnership) {
+      if (raw.companyAction || raw.companyCategory || raw.companyLegalForm || raw.companyAmendmentItem) {
+        const sub: ContractSubDetails = {
+          companyAction: raw.companyAction || null,
+          companyCategory: raw.companyCategory || null,
+          companyLegalForm: raw.companyLegalForm || null,
+          companyAmendmentItem: raw.companyAmendmentItem || null
+        };
+        otherContractTypeValue = JSON.stringify(sub);
+      }
+    }
+
     const payload = {
       id: raw.id,
       contractNumber: raw.contractNumber,
@@ -364,7 +523,7 @@ export class ContractDialog implements OnInit, OnChanges {
       startDate: raw.startDate,
       closedDate: raw.closedDate,
       contractType: raw.contractType,
-      otherContractType: raw.contractType === ContractType.Other ? raw.otherContractType : null,
+      otherContractType: otherContractTypeValue,
       fileNumber: raw.fileNumber,
       fileYear: raw.fileYear instanceof Date ? raw.fileYear.getFullYear() : (raw.fileYear ? Number(raw.fileYear) : null),
       fileColor: raw.fileColor,

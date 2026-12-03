@@ -5,22 +5,32 @@ import { PartyCapacity, PartyType } from './case.service';
 
 export enum ContractStatus {
   InDrafting = 1, // جاري الصياغة
-  Finished = 2    // منتهي
+  Finished = 2    // تام
 }
 
 export enum ContractType {
-  Lease = 0,         // إيجار
-  Sale = 1,          // بيع
-  Gift = 2,          // هبة
-  Partnership = 3,   // شركة
-  Mortgage = 4,      // رهن
-  Contracting = 5,   // مقاولة
-  Consulting = 6,    // استشاري
-  Employment = 7,    // عمل
-  Marriage = 8,      // زواج
-  Exploitation = 9,  // استغلال
-  Usufruct = 10,     // حق انتفاع
-  Other = 11         // أخرى
+  Lease = 0,             // إيجار
+  Sale = 1,              // بيع
+  Gift = 2,              // هبة
+  Partnership = 3,       // شركة
+  Mortgage = 4,          // رهن
+  Contracting = 5,       // مقاولة
+  Consulting = 6,        // استشاري
+  Employment = 7,        // عمل
+  Marriage = 8,          // زواج
+  Exploitation = 9,      // استغلال
+  Usufruct = 10,         // حق انتفاع
+  Other = 11,            // أخرى
+  AmicablePartition = 12 // قسمة رضائية
+}
+
+export interface ContractSubDetails {
+  saleScope?: string | null;           // 'SHARE' | 'FULL'
+  saleRightType?: string | null;       // 'BARE_OWNERSHIP' | 'USUFRUCT' | 'BARE_AND_USUFRUCT'
+  companyAction?: string | null;       // 'FORMATION' | 'AMENDMENT' | 'LIQUIDATION'
+  companyCategory?: string | null;     // 'PERSONS' | 'CAPITAL'
+  companyLegalForm?: string | null;    // 'SOLIDARITY' | 'LIMITED_PARTNERSHIP' | 'JOINT_VENTURE' | 'DE_FACTO' | 'JOINT_STOCK' | 'LLC' | 'PARTNERSHIP_LIMITED_BY_SHARES' | 'ONE_PERSON'
+  companyAmendmentItem?: string | null; // 'PARTIES' | 'TRADE_NAME' | 'CAPITAL' | 'PURPOSE' | 'MANAGEMENT_SIGNING' | 'BOARD_FORMATION' | 'BOARD_POWERS' | 'BOARD_TERM' | 'CHANGE_MANAGER'
 }
 
 export interface ContractPartyDto {

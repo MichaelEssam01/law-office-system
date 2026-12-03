@@ -123,7 +123,8 @@ public enum ContractType
     Marriage = 8,      // زواج
     Exploitation = 9,  // استغلال
     Usufruct = 10,     // حق انتفاع
-    Other = 11         // أخرى
+    Other = 11,        // أخرى
+    AmicablePartition = 12 // قسمة رضائية
 }
 
 public enum RegistrationRequestType

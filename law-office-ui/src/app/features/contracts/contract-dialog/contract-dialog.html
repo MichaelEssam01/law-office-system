@@ -98,6 +98,7 @@
                   [filter]="true"
                   appAutoSelectFilter
                   appendTo="body"
+                  (onChange)="onContractTypeChange()"
                   [placeholder]="'CONTRACTS.CONTRACT_TYPE' | translate"
                   [class]="'w-full !rounded-lg ' + (isFieldInvalid('contractType') ? '!border-red-500 ng-invalid ng-dirty' : '!border-slate-300')"
                 ></p-select>
@@ -108,6 +109,124 @@
                   <label for="otherContractTypeInput" class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.OTHER_CONTRACT_TYPE' | translate }}</label>
                   <input id="otherContractTypeInput" pInputText formControlName="otherContractType" title="Other Contract Type" placeholder="Other Contract Type" [placeholder]="'CONTRACTS.OTHER_CONTRACT_TYPE_PLACEHOLDER' | translate" class="w-full !py-2 !px-3 !rounded-lg !border-slate-300 text-sm bg-white" />
                 </div>
+              }
+
+              <!-- Sale / Gift Cascading Dropdowns -->
+              @if (contractForm.get('contractType')?.value === ContractType.Sale || contractForm.get('contractType')?.value === ContractType.Gift) {
+                <div class="md:col-span-4 flex flex-col gap-1.5">
+                  <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.SALE_SCOPE' | translate }}</span>
+                  <p-select
+                    [options]="saleScopes()"
+                    formControlName="saleScope"
+                    optionLabel="label"
+                    optionValue="value"
+                    [showClear]="true"
+                    appendTo="body"
+                    (onChange)="onSaleScopeChange()"
+                    [placeholder]="'CONTRACTS.SALE_SCOPE' | translate"
+                    class="w-full !rounded-lg !border-slate-300 bg-white"
+                  ></p-select>
+                </div>
+
+                @if (contractForm.get('saleScope')?.value) {
+                  <div class="md:col-span-4 flex flex-col gap-1.5">
+                    <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.SALE_RIGHT_TYPE' | translate }}</span>
+                    <p-select
+                      [options]="saleRightTypes()"
+                      formControlName="saleRightType"
+                      optionLabel="label"
+                      optionValue="value"
+                      [showClear]="true"
+                      appendTo="body"
+                      [placeholder]="'CONTRACTS.SALE_RIGHT_TYPE' | translate"
+                      class="w-full !rounded-lg !border-slate-300 bg-white"
+                    ></p-select>
+                  </div>
+                }
+              }
+
+              <!-- Company / Partnership Cascading Dropdowns -->
+              @if (contractForm.get('contractType')?.value === ContractType.Partnership) {
+                <div class="md:col-span-4 flex flex-col gap-1.5">
+                  <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.COMPANY_ACTION' | translate }}</span>
+                  <p-select
+                    [options]="companyActions()"
+                    formControlName="companyAction"
+                    optionLabel="label"
+                    optionValue="value"
+                    [showClear]="true"
+                    appendTo="body"
+                    (onChange)="onCompanyActionChange()"
+                    [placeholder]="'CONTRACTS.COMPANY_ACTION' | translate"
+                    class="w-full !rounded-lg !border-slate-300 bg-white"
+                  ></p-select>
+                </div>
+
+                @if (contractForm.get('companyAction')?.value === 'FORMATION') {
+                  <div class="md:col-span-4 flex flex-col gap-1.5">
+                    <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.COMPANY_CATEGORY' | translate }}</span>
+                    <p-select
+                      [options]="companyCategories()"
+                      formControlName="companyCategory"
+                      optionLabel="label"
+                      optionValue="value"
+                      [showClear]="true"
+                      appendTo="body"
+                      (onChange)="onCompanyCategoryChange()"
+                      [placeholder]="'CONTRACTS.COMPANY_CATEGORY' | translate"
+                      class="w-full !rounded-lg !border-slate-300 bg-white"
+                    ></p-select>
+                  </div>
+
+                  @if (contractForm.get('companyCategory')?.value) {
+                    <div class="md:col-span-4 flex flex-col gap-1.5">
+                      <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.COMPANY_LEGAL_FORM' | translate }}</span>
+                      <p-select
+                        [options]="getCompanyLegalForms()"
+                        formControlName="companyLegalForm"
+                        optionLabel="label"
+                        optionValue="value"
+                        [showClear]="true"
+                        appendTo="body"
+                        [placeholder]="'CONTRACTS.COMPANY_LEGAL_FORM' | translate"
+                        class="w-full !rounded-lg !border-slate-300 bg-white"
+                      ></p-select>
+                    </div>
+                  }
+                }
+
+                @if (contractForm.get('companyAction')?.value === 'AMENDMENT') {
+                  <div class="md:col-span-4 flex flex-col gap-1.5">
+                    <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.COMPANY_LEGAL_FORM' | translate }}</span>
+                    <p-select
+                      [options]="getCompanyLegalForms()"
+                      formControlName="companyLegalForm"
+                      optionLabel="label"
+                      optionValue="value"
+                      [showClear]="true"
+                      appendTo="body"
+                      (onChange)="onCompanyLegalFormChange()"
+                      [placeholder]="'CONTRACTS.COMPANY_LEGAL_FORM' | translate"
+                      class="w-full !rounded-lg !border-slate-300 bg-white"
+                    ></p-select>
+                  </div>
+
+                  @if (contractForm.get('companyLegalForm')?.value) {
+                    <div class="md:col-span-4 flex flex-col gap-1.5">
+                      <span class="text-sm font-bold text-slate-700">{{ 'CONTRACTS.COMPANY_AMENDMENT_ITEM' | translate }}</span>
+                      <p-select
+                        [options]="getCompanyAmendmentItems()"
+                        formControlName="companyAmendmentItem"
+                        optionLabel="label"
+                        optionValue="value"
+                        [showClear]="true"
+                        appendTo="body"
+                        [placeholder]="'CONTRACTS.COMPANY_AMENDMENT_ITEM' | translate"
+                        class="w-full !rounded-lg !border-slate-300 bg-white"
+                      ></p-select>
+                    </div>
+                  }
+                }
               }
             </div>
 

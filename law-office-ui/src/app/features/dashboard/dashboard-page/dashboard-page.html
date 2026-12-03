@@ -263,7 +263,9 @@
                                 </h3>
                                 <p class="text-xs text-slate-500">{{ 'DASHBOARD.FINANCE_CHART_SUBTITLE' | translate }}</p>
                             </div>
-                            <p-select [options]="viewModeOptions" [ngModel]="selectedViewMode()" 
+                            <p-select inputId="financeViewMode"
+                                      name="financeViewMode"
+                                      [options]="viewModeOptions" [ngModel]="selectedViewMode()" 
                                       (ngModelChange)="onViewModeChange($event)" 
                                       optionLabel="label" optionValue="value"
                                       class="rounded-xl border-slate-200 text-xs w-48"></p-select>
@@ -1188,36 +1190,38 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label for="aptDate" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_DATE' | translate }} *</label>
-                    <input id="aptDate" pInputText type="date" [(ngModel)]="appointmentForm.date" class="w-full" />
+                    <input id="aptDate" name="aptDate" pInputText type="date" [(ngModel)]="appointmentForm.date" class="w-full" />
                 </div>
                 <div>
                     <label for="aptTime" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_TIME' | translate }} *</label>
-                    <input id="aptTime" pInputText type="time" [(ngModel)]="appointmentForm.time" class="w-full" />
+                    <input id="aptTime" name="aptTime" pInputText type="time" [(ngModel)]="appointmentForm.time" class="w-full" />
                 </div>
             </div>
 
             <div>
                 <label for="aptPerson" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_PERSON' | translate }} *</label>
-                <input id="aptPerson" pInputText type="text" [(ngModel)]="appointmentForm.personName" [placeholder]="'DASHBOARD.APPOINTMENT_PERSON' | translate" class="w-full" />
+                <input id="aptPerson" name="aptPerson" pInputText type="text" [(ngModel)]="appointmentForm.personName" [placeholder]="'DASHBOARD.APPOINTMENT_PERSON' | translate" class="w-full" />
             </div>
 
             <div>
                 <label for="aptLocation" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_LOCATION' | translate }} *</label>
-                <input id="aptLocation" pInputText type="text" [(ngModel)]="appointmentForm.location" [placeholder]="'DASHBOARD.APPOINTMENT_LOCATION' | translate" class="w-full" />
+                <input id="aptLocation" name="aptLocation" pInputText type="text" [(ngModel)]="appointmentForm.location" [placeholder]="'DASHBOARD.APPOINTMENT_LOCATION' | translate" class="w-full" />
             </div>
 
             <div>
                 <label for="aptSubject" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.APPOINTMENT_SUBJECT' | translate }} *</label>
-                <input id="aptSubject" pInputText type="text" [(ngModel)]="appointmentForm.subject" [placeholder]="'DASHBOARD.APPOINTMENT_SUBJECT' | translate" class="w-full" />
+                <input id="aptSubject" name="aptSubject" pInputText type="text" [(ngModel)]="appointmentForm.subject" [placeholder]="'DASHBOARD.APPOINTMENT_SUBJECT' | translate" class="w-full" />
             </div>
 
             <div>
-                <label for="aptLawyer" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.ASSISTANT_LAWYER' | translate }}</label>
+                <span id="aptLawyerLabel" class="block text-xs font-bold text-slate-700 mb-1.5">{{ 'DASHBOARD.ASSISTANT_LAWYER' | translate }}</span>
                 <p-select inputId="aptLawyer"
+                          name="assistantLawyerId"
                           [options]="lawyers()"
                           optionLabel="fullName"
                           optionValue="id"
                           [(ngModel)]="appointmentForm.assistantLawyerId"
+                          [ariaLabelledBy]="'aptLawyerLabel'"
                           [placeholder]="'DASHBOARD.SELECT_ASSISTANT_LAWYER' | translate"
                           [showClear]="true"
                           [filter]="true"

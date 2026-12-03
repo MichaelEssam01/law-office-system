@@ -21,6 +21,7 @@ import { DashboardService, DashboardStatsDto, LawyerWorkloadDto, DashboardSessio
 import { SessionService, SessionDetailDto, SessionListDto, SessionStatus } from '../../../core/services/session.service';
 import { CaseService, CaseDetailDto } from '../../../core/services/case.service';
 import { UserManagementService, UserListDto } from '../../../core/services/user-management.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { AppStateService } from '../../../core/services/app-state.service';
 import { AutoSelectFilterDirective } from '../../../core/directives/auto-select-filter.directive';
 
@@ -54,6 +55,7 @@ export class DashboardPage implements OnInit, OnDestroy {
   private sessionService = inject(SessionService);
   private caseService = inject(CaseService);
   private userManagementService = inject(UserManagementService);
+  private authService = inject(AuthService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
   private router = inject(Router);
@@ -556,7 +558,7 @@ export class DashboardPage implements OnInit, OnDestroy {
         detail: this.translate.instant('DASHBOARD.APPOINTMENT_SAVED')
       });
       this.showAppointmentDialog = false;
-      await this.loadStats();
+      await this.refreshOfficeAppointments();
     } catch (error) {
       this.messageService.add({
         severity: 'error',
@@ -584,7 +586,7 @@ export class DashboardPage implements OnInit, OnDestroy {
             summary: this.translate.instant('COMMON.SUCCESS'),
             detail: this.translate.instant('DASHBOARD.APPOINTMENT_DELETED')
           });
-          await this.loadStats();
+          await this.refreshOfficeAppointments();
         } catch {
           this.messageService.add({
             severity: 'error',
@@ -594,5 +596,30 @@ export class DashboardPage implements OnInit, OnDestroy {
         }
       }
     });
+  }
+
+  private async refreshOfficeAppointments() {
+    try {
+      const upcoming = await this.dashboardService.getOfficeAppointments(true);
+      const fullName = this.authService.currentUser()?.fullName;
+      this.stats.update(current => {
+        if (!current) return current;
+        return {
+          ...current,
+          officeAppointments: upcoming.slice(0, 20),
+          myWork: current.myWork
+            ? {
+                ...current.myWork,
+                myOfficeAppointments: fullName
+                  ? upcoming.filter(a => a.assistantLawyerName === fullName).slice(0, 20)
+                  : current.myWork.myOfficeAppointments
+              }
+            : current.myWork
+        };
+      });
+      this.cdr.markForCheck();
+    } catch {
+      // Keep existing list if silent refresh fails
+    }
   }
 }

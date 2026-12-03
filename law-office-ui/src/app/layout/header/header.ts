@@ -310,7 +310,7 @@ export class Header {
           s.circuitNumber,
           s.assignedLawyerName,
           s.decisionText,
-          'جلسة جلسات الجلسات محكمة session sessions'
+          'جلسة جلسات الجلسات الأجندة الاجندة أجندة محكمة session sessions'
         )
       ) {
         results.push({

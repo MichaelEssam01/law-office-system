@@ -118,17 +118,18 @@ export class ContractsPage implements OnInit {
     ]);
 
     this.contractTypes.set([
-      { label: this.translate.instant('CONTRACTS.TYPES.LEASE'), value: ContractType.Lease },
       { label: this.translate.instant('CONTRACTS.TYPES.SALE'), value: ContractType.Sale },
       { label: this.translate.instant('CONTRACTS.TYPES.GIFT'), value: ContractType.Gift },
-      { label: this.translate.instant('CONTRACTS.TYPES.PARTNERSHIP'), value: ContractType.Partnership },
       { label: this.translate.instant('CONTRACTS.TYPES.MORTGAGE'), value: ContractType.Mortgage },
+      { label: this.translate.instant('CONTRACTS.TYPES.AMICABLE_PARTITION'), value: ContractType.AmicablePartition },
+      { label: this.translate.instant('CONTRACTS.TYPES.LEASE'), value: ContractType.Lease },
+      { label: this.translate.instant('CONTRACTS.TYPES.USUFRUCT'), value: ContractType.Usufruct },
+      { label: this.translate.instant('CONTRACTS.TYPES.PARTNERSHIP'), value: ContractType.Partnership },
       { label: this.translate.instant('CONTRACTS.TYPES.CONTRACTING'), value: ContractType.Contracting },
       { label: this.translate.instant('CONTRACTS.TYPES.CONSULTING'), value: ContractType.Consulting },
+      { label: this.translate.instant('CONTRACTS.TYPES.EXPLOITATION'), value: ContractType.Exploitation },
       { label: this.translate.instant('CONTRACTS.TYPES.EMPLOYMENT'), value: ContractType.Employment },
       { label: this.translate.instant('CONTRACTS.TYPES.MARRIAGE'), value: ContractType.Marriage },
-      { label: this.translate.instant('CONTRACTS.TYPES.EXPLOITATION'), value: ContractType.Exploitation },
-      { label: this.translate.instant('CONTRACTS.TYPES.USUFRUCT'), value: ContractType.Usufruct },
       { label: this.translate.instant('CONTRACTS.TYPES.OTHER'), value: ContractType.Other }
     ]);
   }
@@ -257,19 +258,38 @@ export class ContractsPage implements OnInit {
 
   getContractTypeLabel(type?: ContractType | null, otherText?: string): string {
     if (type === ContractType.Other && otherText) return otherText;
+    let baseKey = 'CONTRACTS.TYPES.OTHER';
     switch (type) {
-      case ContractType.Lease: return 'CONTRACTS.TYPES.LEASE';
-      case ContractType.Sale: return 'CONTRACTS.TYPES.SALE';
-      case ContractType.Gift: return 'CONTRACTS.TYPES.GIFT';
-      case ContractType.Partnership: return 'CONTRACTS.TYPES.PARTNERSHIP';
-      case ContractType.Mortgage: return 'CONTRACTS.TYPES.MORTGAGE';
-      case ContractType.Contracting: return 'CONTRACTS.TYPES.CONTRACTING';
-      case ContractType.Consulting: return 'CONTRACTS.TYPES.CONSULTING';
-      case ContractType.Employment: return 'CONTRACTS.TYPES.EMPLOYMENT';
-      case ContractType.Marriage: return 'CONTRACTS.TYPES.MARRIAGE';
-      case ContractType.Exploitation: return 'CONTRACTS.TYPES.EXPLOITATION';
-      case ContractType.Usufruct: return 'CONTRACTS.TYPES.USUFRUCT';
-      default: return 'CONTRACTS.TYPES.OTHER';
+      case ContractType.Lease: baseKey = 'CONTRACTS.TYPES.LEASE'; break;
+      case ContractType.Sale: baseKey = 'CONTRACTS.TYPES.SALE'; break;
+      case ContractType.Gift: baseKey = 'CONTRACTS.TYPES.GIFT'; break;
+      case ContractType.Partnership: baseKey = 'CONTRACTS.TYPES.PARTNERSHIP'; break;
+      case ContractType.Mortgage: baseKey = 'CONTRACTS.TYPES.MORTGAGE'; break;
+      case ContractType.Contracting: baseKey = 'CONTRACTS.TYPES.CONTRACTING'; break;
+      case ContractType.Consulting: baseKey = 'CONTRACTS.TYPES.CONSULTING'; break;
+      case ContractType.Employment: baseKey = 'CONTRACTS.TYPES.EMPLOYMENT'; break;
+      case ContractType.Marriage: baseKey = 'CONTRACTS.TYPES.MARRIAGE'; break;
+      case ContractType.Exploitation: baseKey = 'CONTRACTS.TYPES.EXPLOITATION'; break;
+      case ContractType.Usufruct: baseKey = 'CONTRACTS.TYPES.USUFRUCT'; break;
+      case ContractType.AmicablePartition: baseKey = 'CONTRACTS.TYPES.AMICABLE_PARTITION'; break;
     }
+
+    const baseLabel = this.translate.instant(baseKey);
+    if (otherText && otherText.trim().startsWith('{')) {
+      try {
+        const sub = JSON.parse(otherText);
+        const parts: string[] = [];
+        if (sub.saleScope) parts.push(this.translate.instant(`CONTRACTS.SALE_SCOPES.${sub.saleScope}`));
+        if (sub.saleRightType) parts.push(this.translate.instant(`CONTRACTS.SALE_RIGHT_TYPES.${sub.saleRightType}`));
+        if (sub.companyAction) parts.push(this.translate.instant(`CONTRACTS.COMPANY_ACTIONS.${sub.companyAction}`));
+        if (sub.companyCategory) parts.push(this.translate.instant(`CONTRACTS.COMPANY_CATEGORIES.${sub.companyCategory}`));
+        if (sub.companyLegalForm) parts.push(this.translate.instant(`CONTRACTS.COMPANY_LEGAL_FORMS.${sub.companyLegalForm}`));
+        if (sub.companyAmendmentItem) parts.push(this.translate.instant(`CONTRACTS.COMPANY_AMENDMENT_ITEMS.${sub.companyAmendmentItem}`));
+        if (parts.length > 0) return `${baseLabel} (${parts.join(' - ')})`;
+      } catch {
+        // Ignore parse failure
+      }
+    }
+    return baseLabel;
   }
 }

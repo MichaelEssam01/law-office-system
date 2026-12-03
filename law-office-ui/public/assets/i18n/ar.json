@@ -41,7 +41,7 @@
     "CONTRACTS": "العقود",
     "REGISTRATIONS": "التسجيلات",
     "COMPANIES": "الشركات",
-    "SESSIONS": "الجلسات",
+    "SESSIONS": "الأجندة",
     "FINANCE": "المالية",
     "DOCUMENTS": "المستندات",
     "SETTINGS": "إعدادات النظام",
@@ -136,7 +136,7 @@
       "CONTRACTS": "العقود",
       "REGISTRATIONS": "التسجيلات",
       "COMPANIES": "الشركات",
-      "SESSIONS": "الجلسات",
+      "SESSIONS": "الأجندة",
       "CLIENTS": "العملاء",
       "USERS": "الحسابات",
       "FINANCE": "المالية",
@@ -161,9 +161,9 @@
     "TOTAL_CONTRACTS": "إجمالي العقود",
     "TOTAL_COMPANIES": "إجمالي الشركات",
     "TOTAL_REGISTRATIONS": "إجمالي التسجيلات",
-    "TOTAL_SESSIONS": "إجمالي الجلسات",
+    "TOTAL_SESSIONS": "إجمالي الأجندة",
     "OPEN_CASES": "القضايا المفتوحة",
-    "UPCOMING_SESSIONS": "الجلسات القادمة",
+    "UPCOMING_SESSIONS": "الأجندة القادمة",
     "TOTAL_RECEIVABLES": "إجمالي المستحقات",
     "TOTAL_PAID": "إجمالي المحصل",
     "PENDING_BALANCE": "الرصيد المتبقي",
@@ -236,7 +236,7 @@
     "PROCEEDINGS_NOTES": "وقائع الجلسة والملاحظات",
     "URGENT_ACTION_DESC": "بيان الإجراء العاجل المطلوب",
     "GO_TO_CASE": "الانتقال لملف القضية",
-    "GO_TO_SESSIONS": "إدارة الجلسات",
+    "GO_TO_SESSIONS": "إدارة الأجندة",
     "CASE_STATUS": "حالة القضية",
     "VIEW_LAWYER_SESSIONS": "عرض الجلسات القادمة لهذا المحامي",
     "NO_SESSIONS_FOUND": "لا توجد جلسات قادمة مجدولة لهذا المحامي حالياً",
@@ -347,7 +347,7 @@
       "CONTRACTS": "العقود",
       "REGISTRATIONS": "التسجيلات",
       "COMPANIES": "الشركات",
-      "SESSIONS": "الجلسات القضائية",
+      "SESSIONS": "الأجندة",
       "INVOICES": "الفواتير المالية",
       "DOCUMENTS": "المستندات والوثائق"
     },
@@ -539,7 +539,7 @@
     "NOTES_PLACEHOLDER": "أي ملاحظات أخرى...",
     "BACK_TO_CASES": "العودة للقضايا",
     "CASE_DETAILS_TITLE": "تفاصيل القضية",
-    "SESSIONS_TAB": "الجلسات",
+    "SESSIONS_TAB": "الأجندة",
     "DOCUMENTS_TAB": "المستندات",
     "FINANCE_TAB": "المالية",
     "NO_DOCUMENTS": "لا توجد مستندات لهذه القضية بعد.",
@@ -653,8 +653,8 @@
     "DESCRIPTION_PLACEHOLDER": "مثلاً: محضر جلسة بتاريخ..."
   },
   "SESSIONS": {
-    "TITLE": "إدارة الجلسات",
-    "SUBTITLE": "متابعة مواعيد الجلسات والادعاءات القانونية",
+    "TITLE": "إدارة الأجندة",
+    "SUBTITLE": "متابعة مواعيد الأجندة والادعاءات القانونية",
     "ADD_SESSION": "جلسة جديدة",
     "SEARCH_PLACEHOLDER": "ابحث بالعنوان أو المحكمة...",
     "STATUS": "الحالة",
@@ -687,7 +687,7 @@
     "DELETE_CONFIRM": "هل أنت متأكد من حذف جلسة \"{{title}}\"؟",
     "DELETE_SUCCESS": "تم حذف الجلسة بنجاح",
     "DELETE_ERROR": "فشل في حذف الجلسة",
-    "LOAD_ERROR": "فشل في تحميل الجلسات",
+    "LOAD_ERROR": "فشل في تحميل الأجندة",
     "DETAILS_ERROR": "فشل في تحميل تفاصيل الجلسة",
     "UPDATE_SUCCESS": "تم تحديث الجلسة بنجاح",
     "CREATE_SUCCESS": "تم إضافة الجلسة بنجاح",
@@ -789,7 +789,7 @@
     "IN_APP_ALERTS": "تنبيهات داخل التطبيق",
     "CASE_ASSIGN_TITLE": "تعيينات القضايا الجديدة",
     "CASE_ASSIGN_DESC": "تلقي بريد إلكتروني عند تعيين قضية جديدة لك.",
-    "UPCOMING_SESS_TITLE": "الجلسات القادمة",
+    "UPCOMING_SESS_TITLE": "الأجندة القادمة",
     "UPCOMING_SESS_DESC": "تذكيرات بمواعيد جلسات المحكمة المجدولة.",
     "FINANCE_UPD_TITLE": "التحديثات المالية",
     "FINANCE_UPD_DESC": "تنبيهات بالمدفوعات المسجلة أو الفواتير.",
@@ -862,7 +862,7 @@
     "ADMIN_COMPANY_ASSIGNED_MSG": "تم تعيين المحامي {{lawyer}} في ملف الشركة رقم {{number}}: {{title}}",
     "CATEGORY_CASES": "القضايا",
     "CATEGORY_FINANCE": "المالية",
-    "CATEGORY_SESSIONS": "الجلسات"
+    "CATEGORY_SESSIONS": "الأجندة"
   },
   "CONTRACTS": {
     "TITLE": "العقود",
@@ -874,7 +874,7 @@
     "SUBJECT_PLACEHOLDER": "أدخل موضوع العقد...",
     "STATUS": "الحالة",
     "IN_DRAFTING": "جاري الصياغة",
-    "FINISHED": "منتهي",
+    "FINISHED": "تام",
     "AGREEMENT_DATE": "تاريخ الاتفاق",
     "START_DATE": "تاريخ البدء",
     "CLOSED_DATE": "تاريخ الانتهاء",
@@ -907,7 +907,57 @@
       "MARRIAGE": "زواج",
       "EXPLOITATION": "استغلال",
       "USUFRUCT": "حق انتفاع",
+      "AMICABLE_PARTITION": "قسمة رضائية",
       "OTHER": "أخرى"
+    },
+    "CAPACITIES": {
+      "ISSUED_BY": "صادر منه",
+      "ISSUED_TO": "صادر لصالحه"
+    },
+    "SALE_SCOPE": "نطاق التصرف",
+    "SALE_SCOPES": {
+      "SHARE": "حصة",
+      "FULL": "كامل"
+    },
+    "SALE_RIGHT_TYPE": "نوع الحق",
+    "SALE_RIGHT_TYPES": {
+      "BARE_OWNERSHIP": "رقبة",
+      "USUFRUCT": "منفعة",
+      "BARE_AND_USUFRUCT": "رقبة ومنفعة"
+    },
+    "COMPANY_ACTION": "إجراء الشركة",
+    "COMPANY_ACTIONS": {
+      "FORMATION": "تكوين شركة",
+      "AMENDMENT": "تعديل الشركة",
+      "LIQUIDATION": "تصفية الشركة وفسخها"
+    },
+    "COMPANY_CATEGORY": "تصنيف الشركة",
+    "COMPANY_CATEGORIES": {
+      "PERSONS": "أشخاص",
+      "CAPITAL": "أموال"
+    },
+    "COMPANY_LEGAL_FORM": "الشكل القانوني للشركة",
+    "COMPANY_LEGAL_FORMS": {
+      "SOLIDARITY": "تضامن",
+      "LIMITED_PARTNERSHIP": "توصية",
+      "JOINT_VENTURE": "محاصة",
+      "DE_FACTO": "واقع",
+      "JOINT_STOCK": "مساهمة",
+      "LLC": "ذات مسؤولية محدودة",
+      "PARTNERSHIP_LIMITED_BY_SHARES": "توصية بالأسهم",
+      "ONE_PERSON": "ذات الشخص الواحد"
+    },
+    "COMPANY_AMENDMENT_ITEM": "بند التعديل",
+    "COMPANY_AMENDMENT_ITEMS": {
+      "PARTIES": "الأطراف",
+      "TRADE_NAME": "السمة التجارية",
+      "CAPITAL": "رأس المال",
+      "PURPOSE": "الغرض",
+      "MANAGEMENT_SIGNING": "حق الإدارة والتوقيع",
+      "BOARD_FORMATION": "تعديل تشكيل مجلس الإدارة",
+      "BOARD_POWERS": "تعديل صلاحيات مجلس الإدارة",
+      "BOARD_TERM": "تعديل مدة مجلس الإدارة",
+      "CHANGE_MANAGER": "تغيير المدير"
     },
     "SEARCH_PLACEHOLDER": "بحث بكود العقد، الموضوع، الموكل...",
     "ALL_TYPES": "كل أنواع العقود",

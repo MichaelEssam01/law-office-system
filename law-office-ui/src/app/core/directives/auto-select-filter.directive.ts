@@ -1,18 +1,26 @@
-import { Directive, effect, inject } from '@angular/core';
+import { AfterViewInit, DestroyRef, Directive, ElementRef, effect, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Select } from 'primeng/select';
 import { TranslateService } from '@ngx-translate/core';
 import { AppStateService } from '../services/app-state.service';
+
+let nextSelectInputId = 0;
 
 @Directive({
   selector: 'p-select',
   standalone: true
 })
-export class AutoSelectFilterDirective {
+export class AutoSelectFilterDirective implements AfterViewInit {
   private select = inject(Select);
+  private el = inject(ElementRef<HTMLElement>);
+  private destroyRef = inject(DestroyRef);
   private translate = inject(TranslateService);
   private appState = inject(AppStateService);
 
   constructor() {
+    this.select.onShow?.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      setTimeout(() => this.ensureInputsHaveIdOrName(), 0);
+    });
     // Automatically configure filter when options change
     effect(() => {
       const rawOpts = this.select.options;
@@ -58,6 +66,31 @@ export class AutoSelectFilterDirective {
             this.select.filterPlaceholder = res;
           }
         });
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => this.ensureInputsHaveIdOrName(), 0);
+  }
+
+  private ensureInputsHaveIdOrName(): void {
+    const baseName = this.select.inputId || this.select.name() || `p-select-${++nextSelectInputId}`;
+    const localInputs = this.el.nativeElement.querySelectorAll('input') as NodeListOf<HTMLInputElement>;
+    localInputs.forEach((input: HTMLInputElement, idx: number) => {
+      if (!input.id && !input.name) {
+        const uid = `${baseName}-input-${idx}`;
+        input.id = uid;
+        input.name = uid;
+      }
+    });
+
+    const filterInputs = document.querySelectorAll<HTMLInputElement>('input.p-select-filter');
+    filterInputs.forEach((input) => {
+      if (!input.id && !input.name) {
+        const uid = `p-select-filter-${++nextSelectInputId}`;
+        input.id = uid;
+        input.name = uid;
       }
     });
   }
