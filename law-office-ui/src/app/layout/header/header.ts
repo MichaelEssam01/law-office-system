@@ -79,6 +79,7 @@ export class Header {
   // Global Search State
   searchQuery = signal('');
   searchOpen = signal(false);
+  mobileSearchOpen = signal(false);
   searchLoading = signal(false);
   private searchIndexLoaded = false;
   private cachedCases = signal<CaseListDto[]>([]);
@@ -421,6 +422,7 @@ export class Header {
 
   selectSearchResult(item: GlobalSearchResult) {
     this.searchOpen.set(false);
+    this.mobileSearchOpen.set(false);
     this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
       this.router.navigate(item.route, item.queryParams ? { queryParams: item.queryParams } : undefined);
     });

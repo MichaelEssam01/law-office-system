@@ -380,5 +380,91 @@ html[dir="rtl"] .p-datepicker-header .p-datepicker-next-button svg {
     transform: scaleX(-1) !important;
 }
 
+/* ==========================================
+   Global Responsive Support (All Devices)
+   ========================================== */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Ensure all DataTables scroll smoothly on narrow screens */
+.p-datatable-table-container {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure multi-tab bars scroll horizontally on mobile without clipping */
+.p-tablist-tab-list {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.p-tablist-tab-list::-webkit-scrollbar {
+    display: none;
+}
+.p-tab {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Ensure dialogs & confirm dialogs never exceed viewport width */
+.p-dialog,
+.p-confirmdialog {
+    max-width: 96vw;
+}
+
+/* Tablet & Mobile adjustments */
+@media (max-width: 768px) {
+    .p-datatable .p-datatable-thead > tr > th,
+    .p-datatable .p-datatable-tbody > tr > td {
+        padding: 0.625rem 0.75rem !important;
+        font-size: 0.8125rem !important;
+    }
+
+    .p-paginator {
+        flex-wrap: wrap !important;
+        padding: 0.5rem !important;
+        gap: 0.25rem !important;
+    }
+}
+
+/* Phone adjustments */
+@media (max-width: 640px) {
+    .p-dialog {
+        width: 96vw !important;
+        max-height: 92vh !important;
+        margin: 0 auto !important;
+    }
+
+    .p-dialog .p-dialog-header {
+        padding: 0.875rem 1rem !important;
+    }
+
+    .p-dialog .p-dialog-content {
+        padding: 0.75rem 1rem !important;
+        max-height: calc(92vh - 7.5rem) !important;
+    }
+
+    .p-dialog .p-dialog-footer {
+        padding: 0.75rem 1rem !important;
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+
+    .p-popover,
+    .p-select-overlay,
+    .p-datepicker-panel {
+        max-width: 94vw !important;
+    }
+
+    .p-tab {
+        padding: 0.625rem 0.75rem !important;
+        font-size: 0.8125rem !important;
+    }
+}
+
+
 
 
